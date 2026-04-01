@@ -1,2 +1,0 @@
-# GAS
-GPU ANNS engine
