@@ -15,7 +15,7 @@ This repository contains the public artifact for GAS/GMT-based GPU-accelerated S
 
 - Linux with NVIDIA GPUs and CUDA 12.3.
 - `MKLROOT` exported to an Intel oneMKL installation.
-- A working `libnvm` device such as `/dev/libnvm0`.
+- A working `libnvm` device such as `/dev/libnvm0`. Please refer to [BaM](https://github.com/ZaidQureshi/bam) for installation.
 - Dataset/index/query files already prepared on local storage.
 
 ## Configuration
