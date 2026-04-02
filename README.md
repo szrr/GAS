@@ -14,9 +14,17 @@ This repository contains the public artifact for GAS/GMT-based GPU-accelerated S
 ## Prerequisites
 
 - Linux with NVIDIA GPUs and CUDA 12.3.
+- CMake 3.21 or newer.
+- A C++/CUDA toolchain compatible with CUDA 12.3 (`gcc/g++`, `nvcc`, OpenMP, pthreads).
 - `MKLROOT` exported to an Intel oneMKL installation.
 - A working `libnvm` device such as `/dev/libnvm0`. Please refer to [BaM](https://github.com/ZaidQureshi/bam) for installation.
 - Dataset/index/query files already prepared on local storage.
+- Python 3 with:
+  - `numpy` for `scripts/query_workload_io.py`,
+    `scripts/compute_pq_vertex_fp16_error.py`,
+    `scripts/compute_pq_page_min_error.py`, and
+    `scripts/exact_streaming_groundtruth.py`
+  - `torch` for `scripts/exact_streaming_groundtruth.py`
 
 ## Configuration
 
@@ -34,10 +42,158 @@ cp config/paths.example.sh config/paths.sh
   - `sift1b`
   - `deep1b`
   - `spacev1b`
+- per-dataset base-vector paths and formats:
+  - `ANNS_<DATASET>_BASE_DATA_PATH`
+  - `ANNS_<DATASET>_BASE_DATA_FORMAT`
 - optional per-dataset entry-graph paths if you want to enable an in-memory
   entry graph (defaults to `${ANNS_<DATASET>_STARLING_ROOT}/entry_graph/vamana`)
 
 All machine-specific paths are loaded from `config/paths.sh` or environment variables. The source tree does not require code edits for dataset relocation.
+
+## Required Data Artifacts
+
+For each dataset, the runtime expects:
+
+- the SSD search index file (`ANNS_<DATASET>_SEARCH_INDEX_PATH`)
+- a Starling root directory (`ANNS_<DATASET>_STARLING_ROOT`) containing:
+  - `starlingIndex.bin`
+  - `starlingResverIndex.bin`
+  - `starlingBlockPrefix.bin`
+  - `_pq_pivots.bin`
+  - `_pq_compressed.bin`
+- an RVQ model (`ANNS_<DATASET>_RVQ_PATH`)
+- query files and groundtruth files for standard, hotspot, and hotspot-shift workloads
+
+The following files are not consumed at runtime by default, but may be required
+for auxiliary preprocessing or optional features:
+
+- `entry_graph/vamana`, `entry_graph/vamana.data`, `entry_graph/vamana.tags`
+  when `ANNS_HNSW_ENTRY_POINT=ON`
+- `pq_page_min_error.bin` when `ANNS_PREIO_USE_PAGE_MIN_ERROR=ON`
+- `pq_vertex_fp16_error.bin` when `ANNS_PREIO_USE_VERTEX_FP16_ERROR=ON`
+- base vector data (`ANNS_<DATASET>_BASE_DATA_PATH`) when generating hotspot
+  queries or training RVQ models
+
+About file provenance:
+
+- Starling's own output is expected to provide `_partition.bin`,
+  `_pq_pivots.bin`, and `_pq_compressed.bin`.
+- `starlingIndex.bin`, `starlingResverIndex.bin`, and `starlingBlockPrefix.bin`
+  are GAS sidecar files derived from Starling's `_partition.bin`. The public
+  tree includes `scripts/write.cpp`, a small utility that converts
+  `_partition.bin` into those three runtime files.
+
+Example conversion:
+
+```bash
+g++ -O2 -std=c++14 scripts/write.cpp -o /tmp/gas_partition_convert
+/tmp/gas_partition_convert \
+  /path/to/_partition.bin \
+  /path/to/starlingIndex.bin \
+  /path/to/starlingResverIndex.bin \
+  /path/to/starlingBlockPrefix.bin
+```
+
+## Generate Hotspot Query Sets
+
+The repository includes the original CUDA hotspot selector used to generate
+locality-heavy query workloads. Build it with:
+
+```bash
+scripts/build_hotspot_selector.sh
+```
+
+Then generate one or more hotspot candidates:
+
+```bash
+scripts/generate_hotspot_old_cuda.sh sift1b /tmp/sift1b_hotspots 4 1e-9 10
+```
+
+Arguments:
+
+- `dataset`: `sift1b`, `deep1b`, or `spacev1b`
+- `output-root`: where candidates and logs are written
+- `iterations`: number of candidate hotspots to generate
+- `base-prob`: base sampling probability
+- `power`: Zipf-like power exponent used by the old CUDA generator
+- `fixed-hotspot-id`: optional. Reuse a specific hotspot id instead of drawing
+  one randomly
+
+Outputs:
+
+- `hotspots.log`
+- `candidates/<hotspot_id>/selected_indices.bin`
+- `candidates/<hotspot_id>/selected_distances.bin`
+- `candidates/<hotspot_id>/sample_distances.bin`
+- `candidates/<hotspot_id>/query_vectors.bin`
+
+`query_vectors.bin` is materialized by
+`scripts/old_cuda/hotspot_query_init.py`, which gathers vectors from
+`ANNS_<DATASET>_BASE_DATA_PATH` using the selected indices.
+
+If you want to test multiple candidates and keep only the good ones, use
+`scripts/run_hotspot.sh` with `candidate=16` and inspect the first few batch
+hit rates from the generated `batches.tsv`.
+
+## Train and Export RVQ Models
+
+The public tree exposes a full RVQ training/export path.
+
+Step 1: train codebooks, build cluster membership, and export a runtime model:
+
+```bash
+scripts/train_rvq.sh sift1b /tmp/sift1b_rvq.bin 100000 200 200 10000
+```
+
+Arguments:
+
+- `dataset`: `sift1b`, `deep1b`, or `spacev1b`
+- `output-model-path`: path to the final RVQ model used at runtime
+- `num-vectors`: number of base vectors to use for training/build
+- `coarse`: number of coarse clusters
+- `fine`: number of fine clusters per coarse cluster
+- `batch-size`: batch size used during index build
+- `build-dir`: optional out-of-tree build directory for `rvq_tool`
+
+The wrapper script performs three steps:
+
+1. Convert the configured base dataset into a contiguous raw `float32` matrix
+   using `scripts/prepare_raw_float_vectors.py`
+2. Run `rvq_tool train_export` to:
+   - train the RVQ codebook
+   - build cluster membership/index structures
+   - save the final runtime model
+3. Run `rvq_tool verify` to confirm the model can be loaded and queried
+
+The training output directory is controlled by `ANNS_RVQ_OUTPUT_DIR`.
+
+### RVQ File Formats
+
+- `RVQ::train` writes a codebook file into `ANNS_RVQ_OUTPUT_DIR`
+- runtime search expects a full RVQ model, not just the codebook
+- `scripts/train_rvq.sh` handles the complete flow and produces the final
+  `ANNS_<DATASET>_RVQ_PATH` artifact
+
+If you already have a raw `float32` matrix, you can use the underlying tool
+directly:
+
+```bash
+cmake -S . -B /tmp/gas_rvq_build \
+  -DANNS_STORAGE_BACKEND=GMT_GAS \
+  -DANNS_SEARCH_DIM=128 \
+  -DANNS_BUILD_BACKEND_BENCHMARKS=OFF \
+  -Dno_module=true \
+  -Dno_fio=true
+cmake --build /tmp/gas_rvq_build --target rvq_tool -j 16
+
+ANNS_RVQ_OUTPUT_DIR=/tmp/gas_rvq \
+  /tmp/gas_rvq_build/rvq_tool train_export \
+  /path/to/base.rawf32 128 100000 200 200 10000 /tmp/sift1b_rvq.bin
+
+ANNS_RVQ_OUTPUT_DIR=/tmp/gas_rvq \
+  /tmp/gas_rvq_build/rvq_tool verify \
+  /tmp/sift1b_rvq.bin /path/to/base.rawf32 128 32 200 200
+```
 
 ## Build
 
@@ -57,7 +213,7 @@ Arguments:
   - `write`
 - `backend`: defaults to `GMT_GAS`
 - `build-dir`: optional. For a clean public checkout, prefer an out-of-tree path
-  such as `/tmp/gas_builds/<name>` instead of `GAS_v1/build/...`.
+  such as `/tmp/gas_builds/<name>` instead of `GAS/build/...`.
 
 Examples:
 
@@ -155,6 +311,7 @@ and `exact_reduction_total_vs_nofilter` adds any explicit skipped exact-distance
 `scripts/exact_streaming_groundtruth.py` provides exact top-k generation for large datasets with multiple GPUs. It depends on:
 
 - `scripts/query_workload_io.py`
+- Python packages: `numpy`, `torch`
 
 Example:
 
@@ -170,6 +327,29 @@ python3 scripts/exact_streaming_groundtruth.py \
   --topk 10 \
   --devices 0,1,2,3 \
   --output /path/to/gt.ivecs
+```
+
+## Optional Preprocessing Helpers
+
+Generate per-vertex fp16 PQ reconstruction errors for
+`ANNS_PREIO_USE_VERTEX_FP16_ERROR=ON`:
+
+```bash
+python3 scripts/compute_pq_vertex_fp16_error.py \
+  --base-path /path/to/base.fbin \
+  --base-format fbin \
+  --starling-root /path/to/starling_root \
+  --output-bin /path/to/starling_root/pq_vertex_fp16_error.bin
+```
+
+Generate per-page minimum PQ reconstruction errors for
+`ANNS_PREIO_USE_PAGE_MIN_ERROR=ON`:
+
+```bash
+python3 scripts/compute_pq_page_min_error.py \
+  --base-path /path/to/base.fbin \
+  --starling-root /path/to/starling_root \
+  --output-bin /path/to/starling_root/pq_page_min_error.bin
 ```
 
 ## Notes

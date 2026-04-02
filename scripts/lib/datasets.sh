@@ -34,6 +34,8 @@ anns_dataset_export() {
   }
 
   local prefixes=(
+    BASE_DATA_PATH
+    BASE_DATA_FORMAT
     SEARCH_INDEX_PATH
     WRITE_INDEX_PATH
     STARLING_ROOT
@@ -58,6 +60,8 @@ anns_dataset_export() {
   done
 
   export ANNS_DATASET_ID="${dataset}"
+  export ANNS_BASE_DATA_PATH="$(anns_value BASE_DATA_PATH)"
+  export ANNS_BASE_DATA_FORMAT="$(anns_value BASE_DATA_FORMAT)"
   export ANNS_SEARCH_INDEX_PATH="$(anns_value SEARCH_INDEX_PATH)"
   export ANNS_WRITE_INDEX_PATH="$(anns_value WRITE_INDEX_PATH)"
   export ANNS_STARLING_ROOT="$(anns_value STARLING_ROOT)"
@@ -77,6 +81,12 @@ anns_dataset_export() {
   export ANNS_BASE_DTYPE="$(anns_value BASE_DTYPE)"
   export ANNS_QUERY_DTYPE="$(anns_value QUERY_DTYPE)"
   export ANNS_GRAPH_PATH="${ANNS_ENTRY_GRAPH_PATH}"
+  case "${ANNS_QUERY_DTYPE}" in
+    float) export ANNS_WORKLOAD_OUTPUT_DTYPE="float32" ;;
+    int8) export ANNS_WORKLOAD_OUTPUT_DTYPE="int8" ;;
+    uint8) export ANNS_WORKLOAD_OUTPUT_DTYPE="uint8" ;;
+    *) echo "Unsupported query dtype: ${ANNS_QUERY_DTYPE}" >&2; exit 1 ;;
+  esac
 
   case "${dataset}" in
     sift1b|deep1b)

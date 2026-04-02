@@ -1571,7 +1571,7 @@ __global__ void selectNearestCluster(FloatType* d_query, float* d_coarse_codeboo
 
             dist = __shfl_sync(0xFFFFFFFF, dist, 0);
             if(t_id == l % size_of_warp){
-                if(rvqSize[coarse_id * num_of_fine_cell + l] > 0){
+                if(!rvqSize || rvqSize[coarse_id * num_of_fine_cell + l] > 0){
                     heap.addThreadQ(dist + dis_of_coarse[i].first, coarse_id * num_of_fine_cell + l);
                 }else{
                     heap.addThreadQ(MAX, coarse_id * num_of_fine_cell + l);
@@ -2764,7 +2764,7 @@ __global__ void selectNearestCluster(float* d_query, float* d_coarse_codebook, f
 
             dist = __shfl_sync(0xFFFFFFFF, dist, 0);
             if(t_id == l % size_of_warp){
-                if(rvqSize[coarse_id * num_of_fine_cell + l] > 0){
+                if(!rvqSize || rvqSize[coarse_id * num_of_fine_cell + l] > 0){
                     heap.addThreadQ(dist + dis_of_coarse[i].first, coarse_id * num_of_fine_cell + l);
                 }else{
                     heap.addThreadQ(MAX, coarse_id * num_of_fine_cell + l);

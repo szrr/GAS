@@ -130,7 +130,7 @@ int main(int argc, char *argv[])
                         "-I/usr/include/linux",
                         "-I/usr/include/c++/7.3.0",
                         "-I/usr/local/cuda/include",
-                        "-I/home/olivier/freestanding/include",
+                        "-I/path/to/freestanding/include",
                         "--gpu-architecture=compute_70",
                         "--relocatable-device-code=true",
                         "-default-device"};

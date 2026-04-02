@@ -11,7 +11,20 @@ export ANNS_BLOCK_ACCESS_DIR="${ANNS_OUTPUT_DIR}/block_access"
 export ANNS_SUBDATA_DIR="${ANNS_OUTPUT_DIR}/subdata"
 export ANNS_RVQ_OUTPUT_DIR="${ANNS_OUTPUT_DIR}/rvq"
 
+# Each ANNS_<DATASET>_STARLING_ROOT should contain:
+#   starlingIndex.bin
+#   starlingResverIndex.bin
+#   starlingBlockPrefix.bin
+#   _pq_pivots.bin
+#   _pq_compressed.bin
+# Optional files used by auxiliary features:
+#   entry_graph/vamana(.data/.tags)
+#   pq_page_min_error.bin
+#   pq_vertex_fp16_error.bin
+
 # SIFT1B
+export ANNS_SIFT1B_BASE_DATA_PATH="/path/to/sift1b_base.bvecs"
+export ANNS_SIFT1B_BASE_DATA_FORMAT="bvecs"
 export ANNS_SIFT1B_SEARCH_INDEX_PATH="/path/to/sift1b/_disk_starling.index"
 export ANNS_SIFT1B_WRITE_INDEX_PATH="/path/to/sift1b/_disk_starling.index"
 export ANNS_SIFT1B_STARLING_ROOT="/path/to/sift1b_starling_root"
@@ -31,6 +44,8 @@ export ANNS_SIFT1B_BASE_DTYPE="uint8"
 export ANNS_SIFT1B_QUERY_DTYPE="float"
 
 # DEEP1B
+export ANNS_DEEP1B_BASE_DATA_PATH="/path/to/deep1b_base.fbin"
+export ANNS_DEEP1B_BASE_DATA_FORMAT="fbin"
 export ANNS_DEEP1B_SEARCH_INDEX_PATH="/path/to/deep1b/_disk_starling.index"
 export ANNS_DEEP1B_WRITE_INDEX_PATH="/path/to/deep1b/_disk_starling.index"
 export ANNS_DEEP1B_STARLING_ROOT="/path/to/deep1b_starling_root"
@@ -50,6 +65,8 @@ export ANNS_DEEP1B_BASE_DTYPE="float"
 export ANNS_DEEP1B_QUERY_DTYPE="float"
 
 # SPACEV1B
+export ANNS_SPACEV1B_BASE_DATA_PATH="/path/to/spacev1b_vectors.bin"
+export ANNS_SPACEV1B_BASE_DATA_FORMAT="i8bin"
 export ANNS_SPACEV1B_SEARCH_INDEX_PATH="/path/to/spacev1b/_disk_starling.index"
 export ANNS_SPACEV1B_WRITE_INDEX_PATH="/path/to/spacev1b/_disk_starling.index"
 export ANNS_SPACEV1B_STARLING_ROOT="/path/to/spacev1b_starling_root"

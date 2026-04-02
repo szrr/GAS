@@ -161,6 +161,16 @@ set(SOURCE_FILES
 
 add_executable(query ${SOURCE_FILES})
 
+set(RVQ_TOOL_SOURCE_FILES
+    ${BAM_SRC_FILES}
+    ${CMAKE_SOURCE_DIR}/scripts/rvq_tool.cu
+    ${CMAKE_SOURCE_DIR}/RVQ/RVQ.cu
+    ${CMAKE_SOURCE_DIR}/functions/distance_kernel.cu
+    ${CMAKE_SOURCE_DIR}/functions/selectMin1.cu
+)
+
+add_executable(rvq_tool ${RVQ_TOOL_SOURCE_FILES})
+
 if(ANNS_STORAGE_BACKEND STREQUAL "GMT_GAS")
     if(ANNS_GMT_USE_HOST_CACHE)
         target_compile_definitions(query PRIVATE USE_HOST_CACHE=1)
@@ -185,9 +195,12 @@ if(ANNS_STORAGE_BACKEND STREQUAL "GMT_GAS")
 endif()
 
 target_link_libraries(query libnvm ${CUDA_LIBRARIES} -lcublas -L/opt/intel/oneapi/mkl/2024.2/lib -lmkl_rt -fopenmp -lnvToolsExt)
+target_link_libraries(rvq_tool libnvm ${CUDA_LIBRARIES} -lcublas -L/opt/intel/oneapi/mkl/2024.2/lib -lmkl_rt -fopenmp -lnvToolsExt)
 
 target_compile_definitions(query PRIVATE USE_L2_DIST_ _CUDA __CUDA__)
 target_compile_definitions(query PRIVATE ANNS_SEARCH_DIM=${ANNS_SEARCH_DIM})
+target_compile_definitions(rvq_tool PRIVATE USE_L2_DIST_ _CUDA __CUDA__)
+target_compile_definitions(rvq_tool PRIVATE ANNS_SEARCH_DIM=${ANNS_SEARCH_DIM})
 if(ANNS_HNSW_ENTRY_POINT)
     target_compile_definitions(query PRIVATE HNSW_ENTRY_POINT=1)
 else()
@@ -252,6 +265,7 @@ else()
 endif()
 
 set_target_properties(query PROPERTIES CUDA_ARCHITECTURES "${ANNS_CUDA_ARCHS}")
+set_target_properties(rvq_tool PROPERTIES CUDA_ARCHITECTURES "${ANNS_CUDA_ARCHS}")
 
 #Build
 # set(SOURCE_FILES 

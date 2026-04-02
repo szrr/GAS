@@ -18,7 +18,13 @@ class VectorDataset:
     native_dtype: np.dtype
 
     @classmethod
-    def open(cls, path: str, fmt: str | None = None) -> "VectorDataset":
+    def open(
+        cls,
+        path: str,
+        fmt: str | None = None,
+        dim: int | None = None,
+        size: int | None = None,
+    ) -> "VectorDataset":
         p = Path(path)
         if fmt is None:
             suffix = p.suffix.lower()
@@ -91,6 +97,41 @@ class VectorDataset:
                 data=data,
                 element_bytes=element_bytes,
                 native_dtype=np.dtype(dtype),
+            )
+
+        if fmt == "rawf32":
+            if dim is None:
+                raise ValueError("dim is required for rawf32 datasets")
+            file_size = p.stat().st_size
+            payload_bytes = file_size
+            if size is None:
+                if payload_bytes % (dim * 4) == 0:
+                    size = payload_bytes // (dim * 4)
+                elif payload_bytes > 4 and (payload_bytes - 4) % (dim * 4) == 0:
+                    size = (payload_bytes - 4) // (dim * 4)
+                    data = np.memmap(p, dtype=np.float32, mode="r", offset=4, shape=(size, dim))
+                    return cls(
+                        path=p,
+                        fmt=fmt,
+                        dim=int(dim),
+                        size=int(size),
+                        data=data,
+                        element_bytes=4,
+                        native_dtype=np.dtype(np.float32),
+                    )
+                else:
+                    raise ValueError(
+                        f"Cannot infer rawf32 size from file {p} with dim={dim}"
+                    )
+            data = np.memmap(p, dtype=np.float32, mode="r", shape=(size, dim))
+            return cls(
+                path=p,
+                fmt=fmt,
+                dim=int(dim),
+                size=int(size),
+                data=data,
+                element_bytes=4,
+                native_dtype=np.dtype(np.float32),
             )
 
         raise ValueError(f"Unsupported format: {fmt}")

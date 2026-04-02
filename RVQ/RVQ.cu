@@ -135,18 +135,24 @@ void freeGPUIndex(GPUIndex& gpuIndex) {
 
     int totalClusters = gpuIndex.numCoarseCentroids * gpuIndex.numFineCentroids;
 
+    std::vector<int*> hostIndices(totalClusters, nullptr);
+    CUDA_CHECK(cudaMemcpy(hostIndices.data(),
+                          gpuIndex.indices,
+                          totalClusters * sizeof(int*),
+                          cudaMemcpyDeviceToHost));
+
     // 1. 释放每个子数组的设备内存
     for (int i = 0; i < totalClusters; ++i) {
-        // 直接通过设备端指针数组获取子数组指针（无需复制到主机）
-        int* deviceSubArray = gpuIndex.indices[i];
-        if (deviceSubArray != nullptr) {  // 或通过预先记录的 sizes 判断，但设备端 sizes 不可直接访问
-            cudaFree(deviceSubArray);
+        if (hostIndices[i] != nullptr) {
+            CUDA_CHECK(cudaFree(hostIndices[i]));
         }
     }
 
     // 2. 释放设备端的指针数组和 sizes 数组
-    cudaFree(gpuIndex.indices);
-    cudaFree(gpuIndex.sizes);
+    CUDA_CHECK(cudaFree(gpuIndex.indices));
+    CUDA_CHECK(cudaFree(gpuIndex.sizes));
+    gpuIndex.indices = nullptr;
+    gpuIndex.sizes = nullptr;
 }
 
 
@@ -677,11 +683,11 @@ void RVQ::build(float* d_buildVectorData, num_t num, idx_t base_id) {
     // Todo: fuse (distance + 1-selection) 放入一个kernel?
     int k = 1;
 
-    int numVectors = 1000000;
-    int iteration = ceil(num / numVectors);
-    int* d_result;
-    cudaMalloc((void**)&d_result, numVectors * k * sizeof(int));
-    int* h_result = new int[numVectors * k];
+    const int numVectors = 1000000;
+    const int iteration = (num + numVectors - 1) / numVectors;
+    int* d_result = nullptr;
+    CUDA_CHECK(cudaMalloc((void**)&d_result, numVectors * k * sizeof(int)));
+    std::vector<int> h_result(numVectors * k, -1);
     std::ostringstream filename1;
     filename1 << anns_path_join(anns_subdata_dir(), "cluster.bin");
     std::ofstream file1(filename1.str(), std::ios::binary | std::ios::app);
@@ -698,19 +704,42 @@ void RVQ::build(float* d_buildVectorData, num_t num, idx_t base_id) {
         constexpr int WARP_SIZE = 32;
         constexpr int NumWarpQ = 32;
         constexpr int NumThreadQ = 1;
-        selectNearestCluster<WARP_SIZE, NumWarpQ, NumThreadQ><<<tmpNumVectors, 32, min(numCoarseCentroid_, NumWarpQ) * sizeof(KernelPair<float, int>)>>>(
-                            d_buildVectorData + iter * numVectors * dim_, d_coarse_codebook_, d_fine_codebook_, d_result, tmpNumVectors,
-                            dim_, k, numCoarseCentroid_, numFineCentroid_);
-        
-        cudaMemcpy(h_result, d_result, numVectors * k * sizeof(int), cudaMemcpyDeviceToHost);
+        CUDA_CHECK(cudaMemset(d_result, 0xff, tmpNumVectors * k * sizeof(int)));
+        selectNearestCluster<int, float, WARP_SIZE, NumWarpQ, NumThreadQ>
+            <<<tmpNumVectors,
+               32,
+               min(numCoarseCentroid_, NumWarpQ) * sizeof(KernelPair<float, int>)>>>(
+                d_buildVectorData + iter * numVectors * dim_,
+                d_coarse_codebook_,
+                d_fine_codebook_,
+                d_result,
+                tmpNumVectors,
+                dim_,
+                k,
+                numCoarseCentroid_,
+                numFineCentroid_,
+                nullptr);
+
+        CUDA_CHECK(cudaGetLastError());
+        CUDA_CHECK(cudaDeviceSynchronize());
+        CUDA_CHECK(cudaMemcpy(h_result.data(),
+                              d_result,
+                              tmpNumVectors * k * sizeof(int),
+                              cudaMemcpyDeviceToHost));
         for(idx_t i = 0; i < tmpNumVectors; ++i){
             for(idx_t l = 0; l < k; ++l){
-                int coarse_id = h_result[i * k + l] / numFineCentroid_;
-                int fine_id = h_result[i * k + l] % numFineCentroid_;
+                int cluster_id = h_result[i * k + l];
+                if (cluster_id < 0 || cluster_id >= numCoarseCentroid_ * numFineCentroid_) {
+                    throw std::runtime_error("RVQ::build received invalid cluster id " +
+                                             std::to_string(cluster_id) + " for vector " +
+                                             std::to_string(i + numVectors * iter + base_id));
+                }
+                int coarse_id = cluster_id / numFineCentroid_;
+                int fine_id = cluster_id % numFineCentroid_;
                 int size = index_[coarse_id][fine_id].size();
                 file2.write(reinterpret_cast<char*>(&size), sizeof(int));
                 index_[coarse_id][fine_id].push_back(i + numVectors * iter + base_id);
-                file1.write(reinterpret_cast<char*>(&h_result[i * k + l]), sizeof(int));
+                file1.write(reinterpret_cast<char*>(&cluster_id), sizeof(int));
                 
             }
             
@@ -719,6 +748,7 @@ void RVQ::build(float* d_buildVectorData, num_t num, idx_t base_id) {
     }
     file1.close();
     file2.close();
+    CUDA_CHECK(cudaFree(d_result));
 }
 
 template <typename T>
