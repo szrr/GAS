@@ -3,7 +3,7 @@
 
 __global__
 void DistanceMatrixComputation(float* d_data, int total_num_of_points, int num_of_points_one_batch, KernelPair<float, int>* distance_matrix, int batches){
-#define DIM 100
+#define DIM 128
     size_t t_id = size_t(threadIdx.x);
     size_t b_id = size_t(blockIdx.x) + size_t(gridDim.x) * size_t(batches);
     

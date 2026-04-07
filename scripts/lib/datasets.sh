@@ -92,10 +92,14 @@ anns_dataset_export() {
     sift1b|deep1b)
       export ANNS_PREIO_DELTA_DEFAULT="1.0f"
       export ANNS_PAGE_FILTER_DELTA_DEFAULT="1.5f"
+      export ANNS_PREIO_RANK_GATE_DEFAULT="90"
+      export ANNS_PREIO_USE_VERTEX_FP16_ERROR_DEFAULT="ON"
       ;;
     spacev1b)
       export ANNS_PREIO_DELTA_DEFAULT="0.64f"
       export ANNS_PAGE_FILTER_DELTA_DEFAULT="1.5f"
+      export ANNS_PREIO_RANK_GATE_DEFAULT="90"
+      export ANNS_PREIO_USE_VERTEX_FP16_ERROR_DEFAULT="ON"
       ;;
   esac
 }

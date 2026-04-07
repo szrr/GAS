@@ -1,8 +1,6 @@
 /**
- * @date 2024/6/17
- * @brief hybrid index with two-layer RVQ and one layer anns graph
- * 
- * **/
+ * Hybrid index with two-layer RVQ and one graph layer.
+ */
 
 #pragma once
 #include <iostream>
@@ -44,10 +42,8 @@ public:
 };
 
 /**
- * @date 2024/6/17
- * @brief hybrid index with two-layer RVQ and one layer anns graph
- * 
- * **/
+ * Hybrid index with two-layer RVQ and one graph layer.
+ */
 
 void hybrid::hybrid_train(string base_path, int num_of_points){
     rvq->train(base_path, num_of_points);

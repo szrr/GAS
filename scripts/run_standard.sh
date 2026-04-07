@@ -8,7 +8,8 @@ source "${SCRIPT_DIR}/lib/datasets.sh"
 DATASET="${1:?usage: run_standard.sh <dataset> <candidate-list> [results-dir] [backend] }"
 CANDIDATES="${2:?usage: run_standard.sh <dataset> <candidate-list> [results-dir] [backend] }"
 RESULTS_DIR="${3:-${ANNS_OUTPUT_DIR}/${DATASET}_standard10k}"
-BACKEND="${4:-GMT_GAS}"
+BACKEND="${4:-GMT}"
+read -r -a QUERY_LAUNCHER <<< "${ANNS_QUERY_LAUNCHER:-}"
 
 anns_dataset_export "${DATASET}"
 BUILD_DIR="$("${SCRIPT_DIR}/build_query.sh" "${DATASET}" standard "${BACKEND}")"
@@ -25,7 +26,7 @@ for cand in ${CANDIDATES}; do
   ANNS_BLOCK_ACCESS_DIR="${ANNS_BLOCK_ACCESS_DIR}" \
   ANNS_SUBDATA_DIR="${ANNS_SUBDATA_DIR}" \
   ANNS_RVQ_OUTPUT_DIR="${ANNS_RVQ_OUTPUT_DIR}" \
-  "${BUILD_DIR}/query" \
+  "${QUERY_LAUNCHER[@]}" "${BUILD_DIR}/query" \
     "${ANNS_SEARCH_INDEX_PATH}" \
     "${ANNS_STANDARD_QUERY_PATH}" \
     "${ANNS_GRAPH_PATH}" \

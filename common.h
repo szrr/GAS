@@ -12,9 +12,7 @@ using val_t = float;
 using dis_t = float;
 using linklistsize_t = unsigned int;
 #define HOT_SPOT_QUERY 0
-#ifndef HNSW_ENTRY_POINT
 #define HNSW_ENTRY_POINT 0
-#endif
 #define INIT_FRENQUENCY_BLOCK 0
 #define PAGE_SIZE_4K ((size_t)1024*(size_t)4)
 #define PAGE_SIZE_64K ((size_t)1024*(size_t)64)

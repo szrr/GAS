@@ -1,0 +1,1177 @@
+k_of_groundtruth: 1000 query_num: 10000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Creating Host DMA: 0x559892940000 (size 12288)
+SQs: 135	CQs: 135	n_qps: 8
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6801c00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6821c00
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb6830000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6846400
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6866400
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb6870000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb688ac00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb68aac00
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb68b0000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb68cf400
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb68ef400
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb68f0000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6913c00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6933c00
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb6940000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6958400
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb6978400
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb6980000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb699cc00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb69bcc00
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb69c0000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb7e00000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb7e20000
+after nvm_admin_cq_create: cq->vaddr 0x7f9eb7e30000
+pageSize 4096, pageNum 4096, cudaDevice 0
+n_ranges_bits: 4
+n_ranges_mask: 15
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f9eb2400000
+HEREN
+Cond1
+4096 8 1 4096
+create host buffer for host cache
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+StreamManager
+cudaMemcpyAsync test for host mem is good.
+Finish Making Page Cache
+host mem base addr 7f9d83fff000
+cpu mem size pages 262144
+created host ring buffer (size 8192, tickets 0x7f9eb7e80280, dev ptr 0x7f9eb69f5000)
+sq entries 4096, cq entries 4096
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Creating Host DMA: 0x7f9ed81b0000 (size 2097152)
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Creating Host DMA: 0x7f9df15f0000 (size 2097152)
+After BaM/GMT allocate: Used=3594.38 MB, Free=41778.31 MB, Total=45372.69 MB
+0.1: Used=3594.38 MB, Free=41778.31 MB, Total=45372.69 MB
+RVQ index created.
+Dimensions = 128, Coarse Centroids = 2000, Fine Centroids = 200
+
+Max cluster size:396038
+Num of zero cluster:14
+After hybrid_load: Used=3594.38 MB, Free=41778.31 MB, Total=45372.69 MB
+Load rvq centroids done
+After copyIndexToGPU: Used=3986.38 MB, Free=41386.31 MB, Total=45372.69 MB
+Load rvq index done
+Query dim: 128 Query number: 10000
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7808.38 MB, Free=37564.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8572.38 MB, Free=36800.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.35454 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 201.372 ms
+837625153 581051361 333733365 347824960 657676309 204071725 718496051 110780662 879095302 372047069 
+stages percentage: 0.683878 0.0490773 0.178279 0.0887657
+average IO: 10.4149
+average actual page reads: 19.8644
+average skipped pages: 0
+average skipped exact vertices: 7.4493
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 10.2374 ms
+Transfer data time: 4.24643 ms
+QPS without RVQ: 48083
+QPS without Transfer: 46736
+QPS: 45827
+#READ IOs: 198634	#Accesses:193427808	#Misses:6356288	Miss Rate:0.0328613	#Hits: 187071520	Hit Rate:0.967139	CLSize:4096
+*********************************
+Recall: 0.68348
+#SSDAccesses:	198634
+------------------------------------
+#Write IOs:	0
+Deleting DMA: 0x7f9eb2400000
+Deleting DMA: 0x7f9eb2400000 finished.

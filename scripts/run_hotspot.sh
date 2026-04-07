@@ -9,7 +9,8 @@ DATASET="${1:?usage: run_hotspot.sh <dataset> <hotspot|hotspot_shift> <candidate
 QUERY_KIND="${2:?usage: run_hotspot.sh <dataset> <hotspot|hotspot_shift> <candidate-list> [results-dir] [backend] }"
 CANDIDATES="${3:?usage: run_hotspot.sh <dataset> <hotspot|hotspot_shift> <candidate-list> [results-dir] [backend] }"
 RESULTS_DIR="${4:-${ANNS_OUTPUT_DIR}/${DATASET}_${QUERY_KIND}}"
-BACKEND="${5:-GMT_GAS}"
+BACKEND="${5:-GMT}"
+read -r -a QUERY_LAUNCHER <<< "${ANNS_QUERY_LAUNCHER:-}"
 
 anns_dataset_export "${DATASET}"
 BUILD_DIR="$("${SCRIPT_DIR}/build_query.sh" "${DATASET}" "${QUERY_KIND}" "${BACKEND}")"
@@ -44,7 +45,7 @@ for cand in ${CANDIDATES}; do
   ANNS_SUBDATA_DIR="${ANNS_SUBDATA_DIR}" \
   ANNS_RVQ_OUTPUT_DIR="${ANNS_RVQ_OUTPUT_DIR}" \
   ANNS_HOTSPOT_GT_PATH="${GT_PATH}" \
-  "${BUILD_DIR}/query" \
+  "${QUERY_LAUNCHER[@]}" "${BUILD_DIR}/query" \
     "${ANNS_SEARCH_INDEX_PATH}" \
     "${ANNS_STANDARD_QUERY_PATH}" \
     "${ANNS_GRAPH_PATH}" \

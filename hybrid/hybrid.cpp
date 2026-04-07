@@ -1,8 +1,6 @@
 /**
- * @date 2024/6/17
- * @brief hybrid index with two-layer RVQ and one layer anns graph
- * 
- * **/
+ * Hybrid index with two-layer RVQ and one graph layer.
+ */
 
 #include <iostream>
 #include <vector>

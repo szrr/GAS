@@ -8,7 +8,7 @@ source "${SCRIPT_DIR}/lib/datasets.sh"
 DATASET="${1:?usage: run_ablation.sh <dataset> <candidate-list> [results-dir] [backend] }"
 CANDIDATES="${2:?usage: run_ablation.sh <dataset> <candidate-list> [results-dir] [backend] }"
 RESULTS_DIR="${3:-${ANNS_OUTPUT_DIR}/${DATASET}_ablation_standard10k}"
-BACKEND="${4:-GMT_GAS}"
+BACKEND="${4:-GMT}"
 
 anns_dataset_export "${DATASET}"
 NUM_ELEMENTS_PER_BLOCK="$(anns_num_elements_per_block)"
@@ -19,11 +19,11 @@ printf 'mode\tcandidate\tqps\trecall\tavg_io\tavg_actual_page_reads\tavg_skipped
 
 declare -A MODE_ENV
 MODE_ENV[NO_FILTER]="ANNS_FILTER_VARIANT=no_filter"
-MODE_ENV[RATIO_0.3]="ANNS_FILTER_VARIANT=ratio"
+MODE_ENV[RATIO]="ANNS_FILTER_VARIANT=ratio"
 MODE_ENV[PREIO]="ANNS_FILTER_VARIANT=preio"
 
 declare -A BUILD_DIRS
-for mode in NO_FILTER RATIO_0.3 PREIO; do
+for mode in NO_FILTER RATIO PREIO; do
   BUILD_DIRS[${mode}]="$(env "${MODE_ENV[${mode}]}" \
     "${SCRIPT_DIR}/build_query.sh" "${DATASET}" standard "${BACKEND}" \
     "${ANNS_REPO_ROOT}/build/${DATASET}_${BACKEND}_ablation_${mode}")"
@@ -33,7 +33,7 @@ declare -A NOFILTER_IO
 declare -A NOFILTER_SSD
 declare -A NOFILTER_EXACT
 
-for mode in NO_FILTER RATIO_0.3 PREIO; do
+for mode in NO_FILTER RATIO PREIO; do
   for cand in ${CANDIDATES}; do
     CAND_DIR="${RESULTS_DIR}/${mode,,}/c${cand}"
     mkdir -p "${CAND_DIR}"

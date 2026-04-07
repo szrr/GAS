@@ -1,369 +1,410 @@
-# GAS
+# GAS Open-Source Artifact
 
-This repository contains the public artifact for GAS/GMT-based GPU-accelerated SSD ANN search.
+This repository contains the `query` runtime used in our GAS experiments. The
+same codebase supports:
 
-## Repository Layout
+- `standard` queries: GMT backend, light search path, `bounded_pq_filter`
+- `hotspot` queries: GMT backend, host-cache promotion/hit/idle eviction
+- `hotspot_shift` queries: same GMT hotspot path with phased workloads
 
-- `query.cu`, `search.cuh`, `blockSearch.cuh`: main write/search entrypoints and CUDA kernels.
-- `RVQ/`: RVQ codebook loading and entry-point logic.
-- `graph/`: PQ data handling, SSD layout helpers, and optional in-memory entry graph support.
-- `GMT_GAS/`, `bam/`: backend storage libraries.
-- `config/paths.example.sh`: machine-local path template.
-- `scripts/`: build, run, parsing, and groundtruth helper scripts.
+This README is written so a reviewer can minimally reproduce the `sift1b`
+standard `10K`, hotspot `100K`, and hotspot-shift `300K` runs without rebuilding
+the 1B-scale index.
 
-## Prerequisites
+## 1. Environment
 
-- Linux with NVIDIA GPUs and CUDA 12.3.
-- CMake 3.21 or newer.
-- A C++/CUDA toolchain compatible with CUDA 12.3 (`gcc/g++`, `nvcc`, OpenMP, pthreads).
-- `MKLROOT` exported to an Intel oneMKL installation.
-- A working `libnvm` device such as `/dev/libnvm0`. Please refer to [BaM](https://github.com/ZaidQureshi/bam) for installation.
-- Dataset/index/query files already prepared on local storage.
-- Python 3 with:
-  - `numpy` for `scripts/query_workload_io.py`,
-    `scripts/compute_pq_vertex_fp16_error.py`,
-    `scripts/compute_pq_page_min_error.py`, and
-    `scripts/exact_streaming_groundtruth.py`
-  - `torch` for `scripts/exact_streaming_groundtruth.py`
+Required:
 
-## Configuration
+- Linux
+- NVIDIA GPU with CUDA 12.3
+- `g++` / `gcc`
+- `cmake >= 3.21`
+- Intel oneMKL with `MKLROOT` exported
+- `python3`
+- Python packages:
+  - `numpy`
+    - used by `scripts/query_workload_io.py`
+    - used by `scripts/compute_pq_vertex_fp16_error.py`
+    - used by `scripts/compute_pq_page_min_error.py`
+    - used by `scripts/exact_streaming_groundtruth.py`
+    - used by `scripts/old_cuda/hotspot_query_init.py`
+- `torch`
+    - used by `scripts/exact_streaming_groundtruth.py`
+- A working `libnvm` device, usually `/dev/libnvm0`
 
-1. Copy the template:
+Important distinction:
+
+- for building the GAS application code, this repository uses the bundled
+  `GMT/` subtree and does not require linking against a second external BaM
+  source checkout
+- for actually running NVMe-backed search, the machine must already expose a
+  working `libnvm` device such as `/dev/libnvm0`
+
+That device is provided by the BaM/libnvm kernel-module and NVMe binding
+workflow. If `/dev/libnvm0` is not already present on the machine, you must
+first complete the BaM device setup before using this repository.
+
+On some systems, GMT runtime mapping also requires elevated privilege. If the
+runtime fails with:
+
+- `cudaHostRegister: operation not permitted`
+
+export:
 
 ```bash
-cp config/paths.example.sh config/paths.sh
+export ANNS_QUERY_LAUNCHER="sudo -E"
 ```
 
-2. Edit `config/paths.sh` and fill in:
+before invoking the run scripts, or grant the current user equivalent device /
+IO-memory access.
 
-- the SSD device path (`ANNS_NVME_DEVICE`)
-- runtime scratch directories (`ANNS_OUTPUT_DIR`, `ANNS_SUBDATA_DIR`, ...)
-- per-dataset index/query/groundtruth/RVQ paths for:
-  - `sift1b`
-  - `deep1b`
-  - `spacev1b`
-- per-dataset base-vector paths and formats:
-  - `ANNS_<DATASET>_BASE_DATA_PATH`
-  - `ANNS_<DATASET>_BASE_DATA_FORMAT`
-- optional per-dataset entry-graph paths if you want to enable an in-memory
-  entry graph (defaults to `${ANNS_<DATASET>_STARLING_ROOT}/entry_graph/vamana`)
-
-All machine-specific paths are loaded from `config/paths.sh` or environment variables. The source tree does not require code edits for dataset relocation.
-
-## Required Data Artifacts
-
-For each dataset, the runtime expects:
-
-- the SSD search index file (`ANNS_<DATASET>_SEARCH_INDEX_PATH`)
-- a Starling root directory (`ANNS_<DATASET>_STARLING_ROOT`) containing:
-  - `starlingIndex.bin`
-  - `starlingResverIndex.bin`
-  - `starlingBlockPrefix.bin`
-  - `_pq_pivots.bin`
-  - `_pq_compressed.bin`
-- an RVQ model (`ANNS_<DATASET>_RVQ_PATH`)
-- query files and groundtruth files for standard, hotspot, and hotspot-shift workloads
-
-The following files are not consumed at runtime by default, but may be required
-for auxiliary preprocessing or optional features:
-
-- `entry_graph/vamana`, `entry_graph/vamana.data`, `entry_graph/vamana.tags`
-  when `ANNS_HNSW_ENTRY_POINT=ON`
-- `pq_page_min_error.bin` when `ANNS_PREIO_USE_PAGE_MIN_ERROR=ON`
-- `pq_vertex_fp16_error.bin` when `ANNS_PREIO_USE_VERTEX_FP16_ERROR=ON`
-- base vector data (`ANNS_<DATASET>_BASE_DATA_PATH`) when generating hotspot
-  queries or training RVQ models
-
-About file provenance:
-
-- Starling's own output is expected to provide `_partition.bin`,
-  `_pq_pivots.bin`, and `_pq_compressed.bin`.
-- `starlingIndex.bin`, `starlingResverIndex.bin`, and `starlingBlockPrefix.bin`
-  are GAS sidecar files derived from Starling's `_partition.bin`. The public
-  tree includes `scripts/write.cpp`, a small utility that converts
-  `_partition.bin` into those three runtime files.
-
-Example conversion:
+To keep CPU usage moderate during build, set:
 
 ```bash
-g++ -O2 -std=c++14 scripts/write.cpp -o /tmp/gas_partition_convert
-/tmp/gas_partition_convert \
+export ANNS_BUILD_JOBS=4
+```
+
+`config/paths.example.sh` already uses `4`.
+
+## 2. Repository Layout
+
+Core source:
+
+- `query.cu`
+- `search.cuh`
+- `blockSearch.cuh`
+- `blockSearch_hotspot_pqv2.cuh`
+- `bounded_pq_filter_blocksearch.cuh`
+- `RVQ/`
+- `graph/`
+- `GMT/`
+
+Helpers:
+
+- `config/paths.example.sh`
+- `scripts/build_query.sh`
+- `scripts/run_standard.sh`
+- `scripts/run_hotspot.sh`
+- `scripts/run_ablation.sh`
+- `scripts/write.cpp`
+- `scripts/compute_pq_vertex_fp16_error.py`
+- `scripts/compute_pq_page_min_error.py`
+- `scripts/exact_streaming_groundtruth.py`
+- `scripts/generate_hotspot_old_cuda.sh`
+
+## 3. Minimal SIFT1B Preparation
+
+### 3.1 Data you must already have
+
+We assume the user already has:
+
+- SIFT1B base data
+- a Starling-built disk index
+- an RVQ model
+- the public `10K` standard query set
+- the prepared `100K` hotspot query set
+- the prepared `300K` hotspot-shift query set
+
+For the 1B-scale disk index itself, this repository does **not** rebuild it.
+Use Starling externally and report the parameters. For the SIFT1B experiments in
+this repository, the index was built with:
+
+- `M=512`
+- `R=64`
+- `L=100`
+- `B=32`
+
+### 3.2 Starling files expected by GAS
+
+At runtime, `ANNS_SIFT1B_STARLING_ROOT` must contain:
+
+- `_partition.bin`
+- `_pq_pivots.bin`
+- `_pq_compressed.bin`
+- `_disk_starling.index`
+
+From `_partition.bin`, GAS also needs three sidecar files:
+
+- `starlingIndex.bin`
+- `starlingResverIndex.bin`
+- `starlingBlockPrefix.bin`
+
+Generate them once with:
+
+```bash
+g++ -O2 -std=c++17 scripts/write.cpp -o /tmp/gas_write_sidecars
+
+/tmp/gas_write_sidecars \
   /path/to/_partition.bin \
   /path/to/starlingIndex.bin \
   /path/to/starlingResverIndex.bin \
   /path/to/starlingBlockPrefix.bin
 ```
 
-## Generate Hotspot Query Sets
+### 3.3 `bounded_pq_filter` auxiliary file
 
-The repository includes the original CUDA hotspot selector used to generate
-locality-heavy query workloads. Build it with:
+The default SIFT1B configuration uses per-vertex FP16 PQ reconstruction error.
+Generate:
 
-```bash
-scripts/build_hotspot_selector.sh
-```
+- `pq_vertex_fp16_error.bin`
 
-Then generate one or more hotspot candidates:
+with:
 
 ```bash
-scripts/generate_hotspot_old_cuda.sh sift1b /tmp/sift1b_hotspots 4 1e-9 10
+python3 scripts/compute_pq_vertex_fp16_error.py \
+  --base-path /path/to/bigann_base.bvecs \
+  --base-format bvecs \
+  --starling-root /path/to/starling_root \
+  --output-bin /path/to/starling_root/pq_vertex_fp16_error.bin
 ```
 
-Arguments:
+`pq_page_min_error.bin` is optional and is **not** required by the default
+SIFT1B setup in this repository.
 
-- `dataset`: `sift1b`, `deep1b`, or `spacev1b`
-- `output-root`: where candidates and logs are written
-- `iterations`: number of candidate hotspots to generate
-- `base-prob`: base sampling probability
-- `power`: Zipf-like power exponent used by the old CUDA generator
-- `fixed-hotspot-id`: optional. Reuse a specific hotspot id instead of drawing
-  one randomly
+### 3.4 Query and groundtruth formats
 
-Outputs:
+SIFT1B standard query file:
 
-- `hotspots.log`
-- `candidates/<hotspot_id>/selected_indices.bin`
-- `candidates/<hotspot_id>/selected_distances.bin`
-- `candidates/<hotspot_id>/sample_distances.bin`
-- `candidates/<hotspot_id>/query_vectors.bin`
+- `SIFT1B_QUERY.bin`
+- format: `[int32 num_queries][int32 dim][float32 payload]`
 
-`query_vectors.bin` is materialized by
-`scripts/old_cuda/hotspot_query_init.py`, which gathers vectors from
-`ANNS_<DATASET>_BASE_DATA_PATH` using the selected indices.
+SIFT1B hotspot / hotspot_shift query file:
 
-If you want to test multiple candidates and keep only the good ones, use
-`scripts/run_hotspot.sh` with `candidate=16` and inspect the first few batch
-hit rates from the generated `batches.tsv`.
+- raw contiguous `float32`
+- no header
+- query count is inferred from file size and dimension
 
-## Train and Export RVQ Models
+Groundtruth accepted by `query`:
 
-The public tree exposes a full RVQ training/export path.
+- `ivecs` style rows: `[int32 k][k * int32 ids]`
+- or binary packed format: `[int32 num_queries][int32 k][payload]`
 
-Step 1: train codebooks, build cluster membership, and export a runtime model:
+## 4. Local Configuration
+
+Create the local config file:
 
 ```bash
-scripts/train_rvq.sh sift1b /tmp/sift1b_rvq.bin 100000 200 200 10000
+cp config/paths.example.sh config/paths.sh
 ```
 
-Arguments:
+For minimal SIFT1B reproduction, fill at least:
 
-- `dataset`: `sift1b`, `deep1b`, or `spacev1b`
-- `output-model-path`: path to the final RVQ model used at runtime
-- `num-vectors`: number of base vectors to use for training/build
-- `coarse`: number of coarse clusters
-- `fine`: number of fine clusters per coarse cluster
-- `batch-size`: batch size used during index build
-- `build-dir`: optional out-of-tree build directory for `rvq_tool`
+- `ANNS_NVME_DEVICE`
+- `ANNS_OUTPUT_DIR`
+- `ANNS_SIFT1B_BASE_DATA_PATH`
+- `ANNS_SIFT1B_SEARCH_INDEX_PATH`
+- `ANNS_SIFT1B_WRITE_INDEX_PATH`
+- `ANNS_SIFT1B_STARLING_ROOT`
+- `ANNS_SIFT1B_RVQ_PATH`
+- `ANNS_SIFT1B_STANDARD_QUERY_PATH`
+- `ANNS_SIFT1B_STANDARD_GT_PATH`
+- `ANNS_SIFT1B_HOTSPOT_QUERY_PATH`
+- `ANNS_SIFT1B_HOTSPOT_GT_PATH`
+- `ANNS_SIFT1B_HOTSPOT_SHIFT_QUERY_PATH`
+- `ANNS_SIFT1B_HOTSPOT_SHIFT_GT_PATH`
 
-The wrapper script performs three steps:
+`config/paths.sh` is local-only and ignored by `.gitignore`.
 
-1. Convert the configured base dataset into a contiguous raw `float32` matrix
-   using `scripts/prepare_raw_float_vectors.py`
-2. Run `rvq_tool train_export` to:
-   - train the RVQ codebook
-   - build cluster membership/index structures
-   - save the final runtime model
-3. Run `rvq_tool verify` to confirm the model can be loaded and queried
+## 5. Build
 
-The training output directory is controlled by `ANNS_RVQ_OUTPUT_DIR`.
-
-### RVQ File Formats
-
-- `RVQ::train` writes a codebook file into `ANNS_RVQ_OUTPUT_DIR`
-- runtime search expects a full RVQ model, not just the codebook
-- `scripts/train_rvq.sh` handles the complete flow and produces the final
-  `ANNS_<DATASET>_RVQ_PATH` artifact
-
-If you already have a raw `float32` matrix, you can use the underlying tool
-directly:
-
-```bash
-cmake -S . -B /tmp/gas_rvq_build \
-  -DANNS_STORAGE_BACKEND=GMT_GAS \
-  -DANNS_SEARCH_DIM=128 \
-  -DANNS_BUILD_BACKEND_BENCHMARKS=OFF \
-  -Dno_module=true \
-  -Dno_fio=true
-cmake --build /tmp/gas_rvq_build --target rvq_tool -j 16
-
-ANNS_RVQ_OUTPUT_DIR=/tmp/gas_rvq \
-  /tmp/gas_rvq_build/rvq_tool train_export \
-  /path/to/base.rawf32 128 100000 200 200 10000 /tmp/sift1b_rvq.bin
-
-ANNS_RVQ_OUTPUT_DIR=/tmp/gas_rvq \
-  /tmp/gas_rvq_build/rvq_tool verify \
-  /tmp/sift1b_rvq.bin /path/to/base.rawf32 128 32 200 200
-```
-
-## Build
-
-The main build entrypoint is:
-
-```bash
-scripts/build_query.sh <dataset> <mode> [backend] [build-dir]
-```
-
-Arguments:
-
-- `dataset`: `sift1b`, `deep1b`, or `spacev1b`
-- `mode`:
-  - `standard`
-  - `hotspot`
-  - `hotspot_shift`
-  - `write`
-- `backend`: defaults to `GMT_GAS`
-- `build-dir`: optional. For a clean public checkout, prefer an out-of-tree path
-  such as `/tmp/gas_builds/<name>` instead of `GAS/build/...`.
-
-Examples:
+Standard build:
 
 ```bash
 scripts/build_query.sh sift1b standard
-scripts/build_query.sh deep1b hotspot
-scripts/build_query.sh spacev1b write
 ```
 
-The scripts automatically set:
+Hotspot build:
 
-- `ANNS_SEARCH_DIM`
-- the default `bounded_pq_filter` parameters
-- `GMT` fastpath for non-host-tag pages
-- backend benchmark/module builds disabled
+```bash
+scripts/build_query.sh sift1b hotspot
+```
 
-The default `bounded_pq_filter` parameters are:
+Hotspot-shift uses the same hotspot build:
 
-- `sift1b`: `bounded_pq_filter = (1.0, 1.5)`
-- `deep1b`: `bounded_pq_filter = (1.0, 1.5)`
-- `spacev1b`: `bounded_pq_filter = (0.64, 1.5)`
+```bash
+scripts/build_query.sh sift1b hotspot_shift
+```
 
-## Run Standard Queries
+By default, builds are written under:
 
-Run a candidate sweep and summarize `QPS` and `Recall`:
+- `${ANNS_OUTPUT_DIR}/builds/`
+
+so the source tree stays clean.
+
+If your machine requires elevated privilege for GMT runtime mapping, keep:
+
+```bash
+export ANNS_QUERY_LAUNCHER="sudo -E"
+```
+
+set before running the commands below.
+
+## 6. Run the Minimal SIFT1B Reproduction
+
+### 6.1 Standard 10K
+
+```bash
+scripts/run_standard.sh sift1b "16" results/sift1b_standard_smoke
+```
+
+Outputs:
+
+- `cand_16.log`
+- `summary.tsv`
+
+`summary.tsv` includes:
+
+- `qps`
+- `recall`
+- `search_time_ms`
+- `avg_io`
+- `avg_actual_page_reads`
+- `avg_skipped_pages`
+- `avg_skipped_exact_vertices`
+- `ssd_accesses`
+
+### 6.2 Hotspot 100K
+
+```bash
+scripts/run_hotspot.sh sift1b hotspot "16" results/sift1b_hotspot_smoke
+```
+
+Outputs:
+
+- `c16/search.log`
+- `c16/batches.tsv`
+- `c16/overall.tsv`
+- `summary_all_candidates.tsv`
+
+Per-batch statistics include:
+
+- search-only `QPS`
+- recall
+- hit rate
+- search time
+- idle eviction time
+- SSD reads
+- host-cache hits
+- bandwidth
+
+### 6.3 Hotspot-shift 300K
+
+```bash
+scripts/run_hotspot.sh sift1b hotspot_shift "16" results/sift1b_hotspot_shift_smoke
+```
+
+Outputs are the same as `hotspot`.
+
+## 7. Full Candidate Sweeps
+
+To reproduce the standard sweep:
 
 ```bash
 scripts/run_standard.sh sift1b "16 32 64 128 256 512 1024 2048" results/sift1b_standard
 ```
 
-This produces:
-
-- per-candidate logs `cand_<candidate>.log`
-- `summary.tsv`
-
-## Run Hotspot or Hotspot-Shift Queries
-
-Run hotspot workloads and export per-batch statistics:
+To reproduce hotspot and hotspot-shift sweeps:
 
 ```bash
 scripts/run_hotspot.sh sift1b hotspot "16 32 64 128 256 512 1024 2048" results/sift1b_hotspot
 scripts/run_hotspot.sh sift1b hotspot_shift "16 32 64 128 256 512 1024 2048" results/sift1b_hotspot_shift
 ```
 
-This produces, for each candidate:
+## 8. Ablation
 
-- `search.log`
-- `batches.tsv`
-- `overall.tsv`
-- top-level `summary_all_candidates.tsv`
+Run standard-query ablation for:
 
-The hotspot parser reports:
+- `bounded_pq_filter`
+- `ratio`
+- `no_filter`
 
-- search-only QPS
-- recall
-- GPU/CPU/SSD tier access counts
-- bandwidth computed from tier page reads and search time
-- hit rate
-- idle-eviction time
-
-## Run Ablation
-
-Standard-query ablation for `bounded_pq_filter`, `ratio=0.3`, and `no_filter`:
+with:
 
 ```bash
 scripts/run_ablation.sh sift1b "16 32 64 128 256 512 1024 2048" results/sift1b_ablation
 ```
 
-This produces:
+This exports:
 
 - `summary.tsv`
 - `qps_recall_ablation.png`
 
-The summary includes:
+The summary reports:
 
 - `QPS`
 - `Recall`
-- average and total I/O statistics
-- reduced I/O versus `NO_FILTER`
+- reduced I/O vs `NO_FILTER`
 - reduced exact-distance evaluations
 
-In the exported tables and plots, `bounded_pq_filter` corresponds to the
-former internal `preio` implementation.
+## 9. Optional: Regenerate Hotspot Query Sets
 
-`exact_reduction_from_page_skips` is computed as:
+The old CUDA hotspot generator is included for workload reproduction:
 
-```text
-skipped_pages * num_elements_per_block
+```bash
+scripts/generate_hotspot_old_cuda.sh sift1b /tmp/sift1b_hotspot_gen 1
 ```
 
-and `exact_reduction_total_vs_nofilter` adds any explicit skipped exact-distance counts.
+This uses:
 
-## Groundtruth Helper
+- `scripts/old_cuda/hotspot_selector_old_cuda.cu`
+- `scripts/old_cuda/hotspot_query_init.py`
 
-`scripts/exact_streaming_groundtruth.py` provides exact top-k generation for large datasets with multiple GPUs. It depends on:
+and writes a `100K` raw query file under the selected candidate directory.
 
-- `scripts/query_workload_io.py`
-- Python packages: `numpy`, `torch`
+## 10. Optional: Generate Groundtruth
 
-Example:
+For large workloads, use:
 
 ```bash
 python3 scripts/exact_streaming_groundtruth.py \
-  --dataset /path/to/base.fbin \
-  --format fbin \
-  --query-file /path/to/query.bin \
-  --query-format raw \
+  --dataset /path/to/base.bvecs \
+  --format bvecs \
+  --query-file /path/to/query_vectors.bin \
+  --query-format rawf32 \
   --query-dtype float32 \
   --num-queries 100000 \
   --dim 128 \
   --topk 10 \
-  --devices 0,1,2,3 \
-  --output /path/to/gt.ivecs
+  --devices 0 \
+  --output /path/to/gt_exact_100k_top10.ivecs
 ```
 
-## Optional Preprocessing Helpers
+## 11. Notes
 
-Generate per-vertex fp16 PQ reconstruction errors for
-`ANNS_PREIO_USE_VERTEX_FP16_ERROR=ON`:
+- Standard and hotspot workloads both link the same `GMT` backend.
+- Standard queries use the light search path and do not rely on host-cache
+  promotion/eviction for performance.
+- Hotspot and hotspot-shift queries use the GMT heavy path with promotion, tier
+  hits, and idle eviction.
+- For SIFT1B, use `float` query input for `SIFT1B_QUERY.bin`. Using `uint8`
+  will read the file with the wrong format.
+
+## 12. Verified Smoke Results
+
+The following minimal SIFT1B smoke runs were executed on the current machine
+using the commands in this README. On this machine, the GMT runtime required:
 
 ```bash
-python3 scripts/compute_pq_vertex_fp16_error.py \
-  --base-path /path/to/base.fbin \
-  --base-format fbin \
-  --starling-root /path/to/starling_root \
-  --output-bin /path/to/starling_root/pq_vertex_fp16_error.bin
+export ANNS_QUERY_LAUNCHER="sudo -E"
 ```
 
-Generate per-page minimum PQ reconstruction errors for
-`ANNS_PREIO_USE_PAGE_MIN_ERROR=ON`:
+Verified results:
 
-```bash
-python3 scripts/compute_pq_page_min_error.py \
-  --base-path /path/to/base.fbin \
-  --starling-root /path/to/starling_root \
-  --output-bin /path/to/starling_root/pq_page_min_error.bin
-```
+- `standard 10K`, `candidate=16`
+  - `QPS = 45827`
+  - `Recall = 0.68348`
+  - `#SSDAccesses = 198634`
+  - log: `results/repro_sift1b_standard_smoke_direct/search.log`
 
-## Notes
+- `hotspot 100K`, `candidate=16`
+  - `overall_total_recall = 0.711332`
+  - `overall_search_only_qps = 89917.79`
+  - batch table: `results/repro_sift1b_hotspot_smoke_direct/batches.tsv`
+  - overall table: `results/repro_sift1b_hotspot_smoke_direct/overall.tsv`
 
-- The public tree intentionally excludes unrelated benchmark/module targets from the default build.
-- Runtime path overrides used by the C++ code include:
-  - `ANNS_NVME_DEVICE`
-  - `ANNS_STARLING_ROOT`
-  - `ANNS_OUTPUT_DIR`
-  - `ANNS_BLOCK_ACCESS_DIR`
-  - `ANNS_SUBDATA_DIR`
-  - `ANNS_RVQ_OUTPUT_DIR`
-- Standard-query and hotspot-query builds both use the `GMT_GAS` backend.
-- In standard-query workloads, host-cache promotion and eviction remains inactive, so the measured performance should match the standard
-  non-evicting path.
-- In hotspot and hotspot-shift workloads, the same backend additionally
-  enables GMT host-cache promotion, tier hits, and idle-eviction behavior.
+- `hotspot_shift 300K`, `candidate=16`
+  - verified that the workload was correctly recognized as `300000` queries
+  - verified that the first hotspot phase warmed up normally and the second
+    phase triggered the expected phase-change / idle-eviction behavior
+  - this smoke run was intentionally stopped before full completion. 
+  - partial result: `results/repro_sift1b_hotspot_shift_smoke_direct/search.log`

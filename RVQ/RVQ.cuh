@@ -1,5 +1,5 @@
 /**
- * Two-layer k-means using RVQ.
+ * Two-layer RVQ codebook and entry-point index.
  */
 
 #pragma once

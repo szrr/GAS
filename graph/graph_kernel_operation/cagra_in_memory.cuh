@@ -7,10 +7,7 @@
 
 __global__ void cagra_in_memory(float* d_data, float* d_query, int* d_result, int* d_graph, int total_num_of_points, int offset_shift, 
                     int num_of_candidates, int num_of_results, int num_of_explored_points, int search_width, int *d_cache_tags){
-#ifndef ANNS_SEARCH_DIM
-#define ANNS_SEARCH_DIM 100
-#endif
-    #define DIM ANNS_SEARCH_DIM
+    #define DIM 128
     int t_id = threadIdx.x;
     size_t b_id = size_t(blockIdx.x);
     int size_of_warp = 32;
@@ -1326,4 +1323,5 @@ dist += __shfl_down_sync(FULL_MASK, dist, 1);
         }
     }
 }
+
 

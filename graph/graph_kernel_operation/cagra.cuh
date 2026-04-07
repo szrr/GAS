@@ -126,7 +126,7 @@ template <typename IdType, typename FloatType, int WARP_SIZE, int NumWarpQ, int 
 __global__ void cagra(float* d_data, float* d_query, KernelPair<float, int>* d_result, int* d_graph, int total_num_of_points, int offset_shift, 
                     int num_of_candidates, int num_of_results, int num_of_explored_points, int search_width,
                     int* d_enter_cluster, int** d_rvq_indices, int* d_rvq_indices_size, size_t hash_size, uint32_t* d_hash_table, int* starling_index){
-    #define DIM 100
+    #define DIM 128
     int t_id = threadIdx.x;
     size_t b_id = size_t(blockIdx.x);
     int size_of_warp = 32;
@@ -1464,7 +1464,7 @@ __global__ void cagra_block(float* d_data, float* d_query, KernelPair<float, int
                     int num_of_candidates, int num_of_results, int num_of_explored_points, int search_width,
                     int* d_enter_cluster, int** d_rvq_indices, int* d_rvq_indices_size, size_t hash_size, uint32_t* d_hash_table, int* starling_index,
                     int num_elements_per_block, int length_of_block){
-    #define DIM 100
+    #define DIM 128
     int t_id = threadIdx.x;
     size_t b_id = size_t(blockIdx.x);
     int size_of_warp = 32;
@@ -2816,7 +2816,7 @@ __global__ void cagra_bam(array_d_t<char>* d_data, float* d_query, int* d_result
 	// constexpr int NumWarpQ = 32;
 	// constexpr int NumThreadQ = 1;
     
-    #define DIM 100
+    #define DIM 128
     int t_id = threadIdx.x;
     size_t b_id = size_t(blockIdx.x);
     int size_of_warp = 32;
@@ -4286,7 +4286,7 @@ __global__ void cagra_bam_block(array_d_t<char>* d_data, float* d_query, int* d_
 	// constexpr int NumWarpQ = 32;
 	// constexpr int NumThreadQ = 1;
     
-    #define DIM 100
+    #define DIM 128
     int t_id = threadIdx.x;
     size_t b_id = size_t(blockIdx.x);
     int size_of_warp = 32;

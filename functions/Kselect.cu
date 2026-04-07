@@ -1,8 +1,6 @@
 /*
-
-    2024.5.11
-
-*/
+ * Warp-level top-k selection helpers.
+ */
 
 #include <limits>
 #include "../utils/Utils.h"

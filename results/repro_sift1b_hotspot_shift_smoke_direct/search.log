@@ -1,0 +1,2183 @@
+k_of_groundtruth: 1000 query_num: 10000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Creating Host DMA: 0x55acac1e0000 (size 12288)
+SQs: 135	CQs: 135	n_qps: 8
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec801c00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec821c00
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec830000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec846400
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec866400
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec870000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec88ac00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec8aac00
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec8b0000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec8cf400
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec8ef400
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec8f0000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec913c00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec933c00
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec940000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec958400
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec978400
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec980000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec99cc00
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ec9bcc00
+after nvm_admin_cq_create: cq->vaddr 0x7f20ec9c0000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ede00000
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f20ede20000
+after nvm_admin_cq_create: cq->vaddr 0x7f20ede30000
+pageSize 4096, pageNum 4096, cudaDevice 0
+n_ranges_bits: 4
+n_ranges_mask: 15
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Createing DMA: 0x7f210e400000
+HEREN
+Cond1
+4096 8 1 4096
+create host buffer for host cache
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+sq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+cq mem is not allocated as continuous
+StreamManager
+cudaMemcpyAsync test for host mem is good.
+Finish Making Page Cache
+host mem base addr 7f1fbbfff000
+cpu mem size pages 262144
+created host ring buffer (size 8192, tickets 0x7f20ede80280, dev ptr 0x7f20ec9f5000)
+sq entries 4096, cq entries 4096
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Creating Host DMA: 0x7f21243f0000 (size 2097152)
+NVM_MAP_HOST_MEMORY 1075347457
+NVM_MAP_DEVICE_MEMORY 1075347458
+NVM_MAP_KERNEL_MEMORY 1074298884
+Creating Host DMA: 0x7f21241e0000 (size 2097152)
+After BaM/GMT allocate: Used=3594.38 MB, Free=41778.31 MB, Total=45372.69 MB
+0.1: Used=3594.38 MB, Free=41778.31 MB, Total=45372.69 MB
+RVQ index created.
+Dimensions = 128, Coarse Centroids = 2000, Fine Centroids = 200
+
+Max cluster size:396038
+Num of zero cluster:14
+After hybrid_load: Used=3594.38 MB, Free=41778.31 MB, Total=45372.69 MB
+Load rvq centroids done
+After copyIndexToGPU: Used=3986.38 MB, Free=41386.31 MB, Total=45372.69 MB
+Load rvq index done
+Hotspot query file inferred queries: 300000 from 153600000 bytes
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7808.38 MB, Free=37564.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8572.38 MB, Free=36800.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.32339 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 146.383 ms
+20470 290619823 608101655 265416046 347859932 237736095 434725358 697436133 398721696 896467486 
+stages percentage: 0.667034 0.0633541 0.165883 0.103728
+average IO: 8.7138
+average actual page reads: 0
+average skipped pages: 0
+average skipped exact vertices: 0
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 10.4324 ms
+Transfer data time: 1.44328 ms
+QPS without RVQ: 66600
+QPS without Transfer: 62838
+QPS: 62273
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      12543
+  Host Cache Hits:    13849
+  SSD Reads (Misses): 145119
+  Host Cache Hit Rate: 8.71%
+--- Cumulative:
+  Total Pages Evicted: 12543
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 8.71%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [0-9999] total time (with idle): 173.58 ms
+Batch [0-9999] total QPS (with idle): 57609
+Batch [0-9999] recall@10: 0.770470
+Batch [0-9999] total recall@10: 0.770470
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7808.38 MB, Free=37564.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8572.38 MB, Free=36800.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.49 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 125.40 ms
+27892650 112246587 14980817 276943037 15982798 646095038 192026860 343524629 538962009 186431013 
+stages percentage: 0.60 0.08 0.20 0.13
+average IO: 9.11
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.84 ms
+Transfer data time: 2.67 ms
+QPS without RVQ: 76594
+QPS without Transfer: 72607
+QPS: 71227
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      7555
+  Host Cache Hits:    38809
+  SSD Reads (Misses): 127768
+  Host Cache Hit Rate: 23.30%
+--- Cumulative:
+  Total Pages Evicted: 20098
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 23.30%
+Previous Hit Rate: 8.71%
+Hit Rate Drop (Δ): -14.59%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [10000-19999] total time (with idle): 153.40 ms
+Batch [10000-19999] total QPS (with idle): 65191
+Batch [10000-19999] recall@10: 0.773500
+Batch [10000-19999] total recall@10: 0.773500
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3992.38 MB, Free=41380.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7808.38 MB, Free=37564.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8572.38 MB, Free=36800.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.32 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 116.51 ms
+56386962 955688850 246638587 754074626 800677693 575309540 197984333 801886495 216996241 770112179 
+stages percentage: 0.56 0.08 0.22 0.14
+average IO: 9.23
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.87 ms
+Transfer data time: 4.89 ms
+QPS without RVQ: 80829
+QPS without Transfer: 77704
+QPS: 74858
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      5624
+  Host Cache Hits:    51184
+  SSD Reads (Misses): 118006
+  Host Cache Hit Rate: 30.25%
+--- Cumulative:
+  Total Pages Evicted: 25722
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 30.25%
+Previous Hit Rate: 23.30%
+Hit Rate Drop (Δ): -6.95%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [20000-29999] total time (with idle): 146.59 ms
+Batch [20000-29999] total QPS (with idle): 68219
+Batch [20000-29999] recall@10: 0.774500
+Batch [20000-29999] total recall@10: 0.774500
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7810.38 MB, Free=37562.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8574.38 MB, Free=36798.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.29 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 111.65 ms
+85629840 662412917 322980322 345572564 655666332 643476181 45946721 775269456 731863019 156711229 
+stages percentage: 0.54 0.09 0.23 0.15
+average IO: 9.26
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.85 ms
+Transfer data time: 2.62 ms
+QPS without RVQ: 85790
+QPS without Transfer: 80782
+QPS: 79108
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      4416
+  Host Cache Hits:    58984
+  SSD Reads (Misses): 110818
+  Host Cache Hit Rate: 34.74%
+--- Cumulative:
+  Total Pages Evicted: 30138
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 34.74%
+Previous Hit Rate: 30.25%
+Hit Rate Drop (Δ): -4.48%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [30000-39999] total time (with idle): 139.41 ms
+Batch [30000-39999] total QPS (with idle): 71731
+Batch [30000-39999] recall@10: 0.776540
+Batch [30000-39999] total recall@10: 0.776540
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7810.38 MB, Free=37562.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8574.38 MB, Free=36798.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.31 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 106.16 ms
+114347077 637712483 900079611 566254916 588308277 170668060 278862785 468749631 937916693 925383337 
+stages percentage: 0.51 0.09 0.24 0.15
+average IO: 9.25
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.84 ms
+Transfer data time: 2.93 ms
+QPS without RVQ: 89762
+QPS without Transfer: 84525
+QPS: 82480
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      3516
+  Host Cache Hits:    64287
+  SSD Reads (Misses): 104903
+  Host Cache Hit Rate: 38.00%
+--- Cumulative:
+  Total Pages Evicted: 33654
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 38.00%
+Previous Hit Rate: 34.74%
+Hit Rate Drop (Δ): -3.26%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [40000-49999] total time (with idle): 133.24 ms
+Batch [40000-49999] total QPS (with idle): 75051
+Batch [40000-49999] recall@10: 0.773710
+Batch [40000-49999] total recall@10: 0.773710
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7810.38 MB, Free=37562.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8574.38 MB, Free=36798.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.45 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 105.96 ms
+142295275 677138210 55385127 115317440 422483825 397751945 794310048 207692274 522723183 684106520 
+stages percentage: 0.50 0.10 0.25 0.16
+average IO: 9.30
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.84 ms
+Transfer data time: 2.62 ms
+QPS without RVQ: 90056
+QPS without Transfer: 84562
+QPS: 82726
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      3063
+  Host Cache Hits:    67649
+  SSD Reads (Misses): 102888
+  Host Cache Hit Rate: 39.67%
+--- Cumulative:
+  Total Pages Evicted: 36717
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 39.67%
+Previous Hit Rate: 38.00%
+Hit Rate Drop (Δ): -1.67%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [50000-59999] total time (with idle): 133.88 ms
+Batch [50000-59999] total QPS (with idle): 74693
+Batch [50000-59999] recall@10: 0.773120
+Batch [50000-59999] total recall@10: 0.773120
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7810.38 MB, Free=37562.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8574.38 MB, Free=36798.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 103.53 ms
+170504393 468749683 352674669 648235385 558579291 583376675 886655597 914798445 94013944 812090445 
+stages percentage: 0.49 0.10 0.25 0.16
+average IO: 9.31
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.84 ms
+Transfer data time: 2.65 ms
+QPS without RVQ: 92179
+QPS without Transfer: 86451
+QPS: 84514
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2729
+  Host Cache Hits:    70922
+  SSD Reads (Misses): 99693
+  Host Cache Hit Rate: 41.57%
+--- Cumulative:
+  Total Pages Evicted: 39446
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 41.57%
+Previous Hit Rate: 39.67%
+Hit Rate Drop (Δ): -1.90%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [60000-69999] total time (with idle): 131.32 ms
+Batch [60000-69999] total QPS (with idle): 76147
+Batch [60000-69999] recall@10: 0.774940
+Batch [60000-69999] total recall@10: 0.774940
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7810.38 MB, Free=37562.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8574.38 MB, Free=36798.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.31 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 101.18 ms
+198700620 198700589 32952497 572970239 239166146 833027801 572153956 155514128 299986324 57469739 
+stages percentage: 0.47 0.10 0.26 0.17
+average IO: 9.30
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.84 ms
+Transfer data time: 2.57 ms
+QPS without RVQ: 94283
+QPS without Transfer: 88233
+QPS: 86275
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2487
+  Host Cache Hits:    74579
+  SSD Reads (Misses): 95829
+  Host Cache Hit Rate: 43.76%
+--- Cumulative:
+  Total Pages Evicted: 41933
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 43.76%
+Previous Hit Rate: 41.57%
+Hit Rate Drop (Δ): -2.20%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [70000-79999] total time (with idle): 127.91 ms
+Batch [70000-79999] total QPS (with idle): 78181
+Batch [70000-79999] recall@10: 0.778770
+Batch [70000-79999] total recall@10: 0.778770
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3994.38 MB, Free=41378.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7810.38 MB, Free=37562.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8574.38 MB, Free=36798.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 102.27 ms
+226574135 965292076 138646114 905175736 726647597 313021731 709250765 310906523 593252641 694204562 
+stages percentage: 0.47 0.10 0.26 0.17
+average IO: 9.30
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.83 ms
+Transfer data time: 2.95 ms
+QPS without RVQ: 93005
+QPS without Transfer: 87412
+QPS: 85215
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2320
+  Host Cache Hits:    76568
+  SSD Reads (Misses): 93970
+  Host Cache Hit Rate: 44.90%
+--- Cumulative:
+  Total Pages Evicted: 44253
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 44.90%
+Previous Hit Rate: 43.76%
+Hit Rate Drop (Δ): -1.13%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [80000-89999] total time (with idle): 129.35 ms
+Batch [80000-89999] total QPS (with idle): 77309
+Batch [80000-89999] recall@10: 0.776850
+Batch [80000-89999] total recall@10: 0.776850
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7812.38 MB, Free=37560.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8576.38 MB, Free=36796.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 96.59 ms
+255351365 943388696 146821981 306536418 370623081 900907916 528966393 780175808 868169153 168398956 
+stages percentage: 0.46 0.10 0.27 0.17
+average IO: 9.27
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.83 ms
+Transfer data time: 2.57 ms
+QPS without RVQ: 98549
+QPS without Transfer: 91970
+QPS: 89843
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2007
+  Host Cache Hits:    78266
+  SSD Reads (Misses): 91937
+  Host Cache Hit Rate: 45.98%
+--- Cumulative:
+  Total Pages Evicted: 46260
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 45.98%
+Previous Hit Rate: 44.90%
+Hit Rate Drop (Δ): -1.09%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [90000-99999] total time (with idle): 124.31 ms
+Batch [90000-99999] total QPS (with idle): 80447
+Batch [90000-99999] recall@10: 0.775410
+Batch [90000-99999] total recall@10: 0.775410
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7812.38 MB, Free=37560.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8576.38 MB, Free=36796.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.33 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 124.31 ms
+6826 390730837 390730839 893383335 788228777 424456192 462800114 390730847 341599479 499080895 
+stages percentage: 0.61 0.07 0.20 0.11
+average IO: 8.36
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.86 ms
+Transfer data time: 2.57 ms
+QPS without RVQ: 77393
+QPS without Transfer: 73262
+QPS: 71908
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      15681
+  Host Cache Hits:    21521
+  SSD Reads (Misses): 126750
+  Host Cache Hit Rate: 14.51%
+--- Cumulative:
+  Total Pages Evicted: 61941
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 14.51%
+Previous Hit Rate: 45.98%
+Hit Rate Drop (Δ): 31.47%
+Phase change detected. Preparing to evict pages.
+Found 61941 pages in Host Cache. Finding 164989 coldest pages.
+Evicting 46260 pages...
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 75.00 毫秒
+Batch [100000-109999] total time (with idle): 214.07 ms
+Batch [100000-109999] total QPS (with idle): 46714
+Batch [100000-109999] recall@10: 0.879290
+Batch [100000-109999] total recall@10: 0.879290
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7812.38 MB, Free=37560.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8576.38 MB, Free=36796.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 4.99 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 100.13 ms
+45431943 407087350 681538327 405492733 69498321 769013039 537226627 706852973 318410619 623314267 
+stages percentage: 0.49 0.09 0.26 0.15
+average IO: 8.70
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.86 ms
+Transfer data time: 2.55 ms
+QPS without RVQ: 92879
+QPS without Transfer: 86971
+QPS: 85085
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      8029
+  Host Cache Hits:    55615
+  SSD Reads (Misses): 98785
+  Host Cache Hit Rate: 36.02%
+--- Cumulative:
+  Total Pages Evicted: 23710
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 36.02%
+Previous Hit Rate: 14.51%
+Hit Rate Drop (Δ): -21.51%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [110000-119999] total time (with idle): 130.53 ms
+Batch [110000-119999] total QPS (with idle): 76611
+Batch [110000-119999] recall@10: 0.879520
+Batch [110000-119999] total recall@10: 0.879520
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7812.38 MB, Free=37560.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8576.38 MB, Free=36796.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 94.09 ms
+89277691 665726859 431643278 989260012 592787210 437239735 396857915 350187285 225366038 259781073 
+stages percentage: 0.45 0.10 0.28 0.17
+average IO: 8.83
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.87 ms
+Transfer data time: 2.60 ms
+QPS without RVQ: 101020
+QPS without Transfer: 94114
+QPS: 91864
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      5579
+  Host Cache Hits:    68688
+  SSD Reads (Misses): 89220
+  Host Cache Hit Rate: 43.50%
+--- Cumulative:
+  Total Pages Evicted: 29289
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 43.50%
+Previous Hit Rate: 36.02%
+Hit Rate Drop (Δ): -7.48%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [120000-129999] total time (with idle): 120.86 ms
+Batch [120000-129999] total QPS (with idle): 82743
+Batch [120000-129999] recall@10: 0.879400
+Batch [120000-129999] total recall@10: 0.879400
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7812.38 MB, Free=37560.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8576.38 MB, Free=36796.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.32 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 88.80 ms
+134786892 714870177 856366188 518787870 11467947 384681169 107280528 78748750 921985393 820415361 
+stages percentage: 0.41 0.11 0.30 0.18
+average IO: 8.86
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.86 ms
+Transfer data time: 3.12 ms
+QPS without RVQ: 106110
+QPS without Transfer: 99027
+QPS: 96061
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      4253
+  Host Cache Hits:    77622
+  SSD Reads (Misses): 80083
+  Host Cache Hit Rate: 49.22%
+--- Cumulative:
+  Total Pages Evicted: 33542
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 49.22%
+Previous Hit Rate: 43.50%
+Hit Rate Drop (Δ): -5.72%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [130000-139999] total time (with idle): 117.10 ms
+Batch [130000-139999] total QPS (with idle): 85396
+Batch [130000-139999] recall@10: 0.879750
+Batch [130000-139999] total recall@10: 0.879750
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3996.38 MB, Free=41376.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7812.38 MB, Free=37560.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8576.38 MB, Free=36796.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 86.41 ms
+180011324 101373207 23338934 512387765 445121598 585103161 826305230 237570237 782475602 298322672 
+stages percentage: 0.39 0.11 0.31 0.18
+average IO: 8.86
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.87 ms
+Transfer data time: 12.64 ms
+QPS without RVQ: 98668
+QPS without Transfer: 101445
+QPS: 89913
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      3444
+  Host Cache Hits:    82114
+  SSD Reads (Misses): 75880
+  Host Cache Hit Rate: 51.97%
+--- Cumulative:
+  Total Pages Evicted: 36986
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 51.97%
+Previous Hit Rate: 49.22%
+Hit Rate Drop (Δ): -2.75%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [140000-149999] total time (with idle): 123.22 ms
+Batch [140000-149999] total QPS (with idle): 81157
+Batch [140000-149999] recall@10: 0.882070
+Batch [140000-149999] total recall@10: 0.882070
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7814.38 MB, Free=37558.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 83.14 ms
+225821538 683761155 864327734 147244055 792366024 347198325 466817199 594500658 192988785 638637923 
+stages percentage: 0.37 0.12 0.32 0.19
+average IO: 8.86
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.86 ms
+Transfer data time: 2.50 ms
+QPS without RVQ: 113711
+QPS without Transfer: 104934
+QPS: 102246
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2930
+  Host Cache Hits:    86583
+  SSD Reads (Misses): 71033
+  Host Cache Hit Rate: 54.93%
+--- Cumulative:
+  Total Pages Evicted: 39916
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 54.93%
+Previous Hit Rate: 51.97%
+Hit Rate Drop (Δ): -2.96%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [150000-159999] total time (with idle): 109.80 ms
+Batch [150000-159999] total QPS (with idle): 91072
+Batch [150000-159999] recall@10: 0.881910
+Batch [150000-159999] total recall@10: 0.881910
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7814.38 MB, Free=37558.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.31 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 82.10 ms
+271241361 510949630 107609659 246096586 55816451 111442542 690385735 165231114 590718859 806037270 
+stages percentage: 0.36 0.12 0.33 0.19
+average IO: 8.88
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.87 ms
+Transfer data time: 7.05 ms
+QPS without RVQ: 109331
+QPS without Transfer: 106070
+QPS: 98686
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2591
+  Host Cache Hits:    89739
+  SSD Reads (Misses): 68144
+  Host Cache Hit Rate: 56.84%
+--- Cumulative:
+  Total Pages Evicted: 42507
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 56.84%
+Previous Hit Rate: 54.93%
+Hit Rate Drop (Δ): -1.91%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [160000-169999] total time (with idle): 114.33 ms
+Batch [160000-169999] total QPS (with idle): 87465
+Batch [160000-169999] recall@10: 0.881490
+Batch [160000-169999] total recall@10: 0.881490
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7814.38 MB, Free=37558.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.30 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 82.02 ms
+318150016 862012672 699308664 48101041 338786905 244361239 713492712 246188539 172294321 636807847 
+stages percentage: 0.35 0.12 0.33 0.20
+average IO: 8.88
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.86 ms
+Transfer data time: 2.47 ms
+QPS without RVQ: 115216
+QPS without Transfer: 106180
+QPS: 103466
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2167
+  Host Cache Hits:    92791
+  SSD Reads (Misses): 65918
+  Host Cache Hit Rate: 58.47%
+--- Cumulative:
+  Total Pages Evicted: 44674
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 58.47%
+Previous Hit Rate: 56.84%
+Hit Rate Drop (Δ): -1.63%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 12.00 毫秒
+Batch [170000-179999] total time (with idle): 108.65 ms
+Batch [170000-179999] total QPS (with idle): 92039
+Batch [170000-179999] recall@10: 0.881330
+Batch [170000-179999] total recall@10: 0.881330
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7814.38 MB, Free=37558.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.32 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 80.71 ms
+364862621 655334912 290537613 201627972 192714543 800183986 815699969 773089817 248053751 238892923 
+stages percentage: 0.34 0.12 0.34 0.20
+average IO: 8.89
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.87 ms
+Transfer data time: 5.10 ms
+QPS without RVQ: 113467
+QPS without Transfer: 107642
+QPS: 102041
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      2084
+  Host Cache Hits:    94775
+  SSD Reads (Misses): 64194
+  Host Cache Hit Rate: 59.62%
+--- Cumulative:
+  Total Pages Evicted: 46758
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 59.62%
+Previous Hit Rate: 58.47%
+Hit Rate Drop (Δ): -1.15%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [180000-189999] total time (with idle): 111.00 ms
+Batch [180000-189999] total QPS (with idle): 90090
+Batch [180000-189999] recall@10: 0.880010
+Batch [180000-189999] total recall@10: 0.880010
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16
+
+After cudaMalloc d_result: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+num_elements_per_block:5, length_of_block:8
+After cudaMalloc d_starling_index: Used=7814.38 MB, Free=37558.31 MB, Total=45372.69 MB
+After cudaMalloc d_block_prefix: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_centroid: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_chunk_offsets: Used=8578.38 MB, Free=36794.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_data: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+After cudaMalloc d_pq_tables: Used=41006.38 MB, Free=4366.31 MB, Total=45372.69 MB
+Initialize PQ: 2.32 ms
+final_num_of_candidates: 16
+After cudaMalloc hash: Used=44226.38 MB, Free=1146.31 MB, Total=45372.69 MB
+Search Time: 79.15 ms
+411365132 411365127 438377899 512506395 704451502 891329644 704451499 774440380 510744494 465372982 
+stages percentage: 0.33 0.12 0.34 0.20
+average IO: 8.88
+average actual page reads: 0.00
+average skipped pages: 0.00
+average skipped exact vertices: 0.00
+Cleaning up PQ object...
+PQ object cleaned up.
+Find enter points time: 9.86 ms
+Transfer data time: 5.97 ms
+QPS without RVQ: 114361
+QPS without Transfer: 109491
+QPS: 102771
+--- Cache Statistics ---
+--- This Round:
+  Pages Evicted:      1907
+  Host Cache Hits:    96638
+  SSD Reads (Misses): 61635
+  Host Cache Hit Rate: 61.06%
+--- Cumulative:
+  Total Pages Evicted: 48665
+------------------------
+
+--- Idle-time Eviction Check ---
+Current Host Cache Hit Rate: 61.06%
+Previous Hit Rate: 59.62%
+Hit Rate Drop (Δ): -1.44%
+Resetting access counts for 200000000 pages in the single range...
+函数 run_idle_time_partial_eviction() 的执行时间: 13.00 毫秒
+Batch [190000-199999] total time (with idle): 110.30 ms
+Batch [190000-199999] total QPS (with idle): 90658
+Batch [190000-199999] recall@10: 0.881280
+Batch [190000-199999] total recall@10: 0.881280
+Load query done
+Searching with 10000 queries.
+After rvq->search: Used=3998.38 MB, Free=41374.31 MB, Total=45372.69 MB
+Parameters:
+           the number of topk = 10
+           e = 16

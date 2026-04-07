@@ -48,7 +48,7 @@ __global__ void cagra_bam_pq_blocksearch_kselect(array_d_t<char>* d_data, float*
 	// constexpr int NumWarpQ = 32;
 	// constexpr int NumThreadQ = 1;
     
-    #define DIM 100
+    #define DIM 128
     int t_id = threadIdx.x;
     size_t b_id = size_t(blockIdx.x);
     int size_of_warp = 32;

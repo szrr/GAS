@@ -1,0 +1,2 @@
+overall_total_time_with_idle_ms	overall_total_qps_with_idle	overall_total_recall	total_actual_page_reads	total_ssd_reads_misses	total_host_cache_hits	total_tier_page_reads	total_search_time_ms	overall_avg_batch_qps	overall_search_only_qps	overall_bandwidth_gib_s
+1396.87	71588.0	0.711332	0.0	1094632.0	599106.0	1693738.0	1112.127	79728.0	89917.78816627958	5.809676158644792

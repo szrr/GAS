@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <cstdlib>
 #include <iostream>
 #include <fstream>
 #include <algorithm>
@@ -25,6 +26,7 @@ using namespace std;
         }                                                                      \
     }
 
+// 新增：获取当前系统时间（时:分:秒）的辅助函数
 const char* get_current_time() {
     static char time_str[9];  // 存储"HH:MM:SS"格式（8字符+终止符）
     time_t now = time(nullptr);
@@ -32,6 +34,11 @@ const char* get_current_time() {
     snprintf(time_str, sizeof(time_str), "%02d:%02d:%02d", 
              local_time->tm_hour, local_time->tm_min, local_time->tm_sec);
     return time_str;
+}
+
+const char* anns_env_or_default(const char* name, const char* fallback) {
+    const char* value = std::getenv(name);
+    return (value != nullptr && value[0] != '\0') ? value : fallback;
 }
 
 void LoadGroundtruth(int* &groundtruth, string groundtruth_path, int &k_of_groundtruth){
@@ -136,11 +143,11 @@ void readData(string path, int dim, int num, float* data, int start_loc){
 }
 
 void readSubgraphData(float* data, int dim, int num_of_subgraph, int* pre_fix_of_subgraph_size){
-    const std::string subdata_dir = anns_subdata_dir();
+    const std::string subdata_root = anns_env_or_default("ANNS_SUBDATA_DIR", "./subdata");
     for(int i = 0; i < num_of_subgraph; i++){
         ostringstream data_filename;
         data_filename << "subData" << std::setw(4) << std::setfill('0') << i << ".bin";
-        string data_path = anns_path_join(subdata_dir, data_filename.str());
+        string data_path = subdata_root + "/" + data_filename.str();
         readData(data_path, dim, pre_fix_of_subgraph_size[i+1] - pre_fix_of_subgraph_size[i] ,data, pre_fix_of_subgraph_size[i]);
     }
 }
@@ -267,36 +274,6 @@ __global__ void read_first_element(array_d_t<char> *ssd_data, size_t page_num) {
     //     printf("finish %lu block\n", block_id);
 }
 
-__global__ void debug_dump_logical_block(array_d_t<char>* ssd_data,
-                                         size_t logical_block_id,
-                                         int dim,
-                                         int max_points_to_dump) {
-    if (blockIdx.x != 0 || threadIdx.x != 0) {
-        return;
-    }
-    constexpr size_t page_size = 4096;
-    const size_t int_offset = logical_block_id * page_size / sizeof(int);
-    auto* ints = reinterpret_cast<array_d_t<int>*>(ssd_data);
-    printf("[ANNS_DEBUG_DUMP_BLOCK] logical_block=%llu int_offset=%llu\n",
-           (unsigned long long)logical_block_id,
-           (unsigned long long)int_offset);
-    printf("[ANNS_DEBUG_DUMP_BLOCK] first16ints:");
-    for (int k = 0; k < 16; ++k) {
-        printf(" %d", (*ints)[int_offset + k]);
-    }
-    printf("\n");
-
-    const int degree_offset = dim;
-    const int ints_per_record = dim + 1 + 64;
-    for (int i = 0; i < max_points_to_dump; ++i) {
-        const int rec_base = int_offset + i * ints_per_record;
-        const int degree = (*ints)[rec_base + degree_offset];
-        printf("[ANNS_DEBUG_DUMP_BLOCK] rec=%d degree=%d nbr0=%d nbr1=%d\n",
-               i, degree, (*ints)[rec_base + degree_offset + 1],
-               (*ints)[rec_base + degree_offset + 2]);
-    }
-}
-
 enum class DataType { INT8, UINT8, FLOAT32 };
 DataType parse_type(const std::string& str) {
     if (str == "int8") return DataType::INT8;
@@ -315,13 +292,7 @@ void print_query_usage(const char* prog) {
               << " [delta_pq] [delta_exact] [evict_threshold]"
               << std::endl;
 #else
-    std::cerr << "Write-only mode supports either:" << std::endl;
-    std::cerr << "  " << prog
-              << " <base_path> <query_path> <graph_path> <groundtruth_path>"
-              << " <num_candidates> <search_width> <topk> <num_points> <dim> <degree>"
-              << " <max_page_size> <num_queues> <queue_depth> <num_block> <page_size>"
-              << std::endl;
-    std::cerr << "or the full search-mode argument list." << std::endl;
+    std::cerr << "Write-only mode supports either the legacy 16-argument form or the full search-mode argument list." << std::endl;
 #endif
 }
 
@@ -390,11 +361,15 @@ int main(int argc,char** argv){
         runtime_evict_threshold = static_cast<uint32_t>(std::stoul(argv[23]));
     }
 #else
+    if (argc != 16 && argc != 21) {
+        print_query_usage(argv[0]);
+        return 1;
+    }
+    base_path = argv[1];
+    query_path = argv[2];
+    graph_path = argv[3];
+    groundtruth_path = argv[4];
     if (argc == 16) {
-        base_path = argv[1];
-        query_path = argv[2];
-        graph_path = argv[3];
-        groundtruth_path = argv[4];
         num_of_candidates = atoi(argv[5]);
         search_width = atoi(argv[6]);
         num_of_topk = atoi(argv[7]);
@@ -406,11 +381,7 @@ int main(int argc,char** argv){
         depth_of_queue = stoul(argv[13]);
         num_of_block = stoul(argv[14]);
         page_size = stoul(argv[15]);
-    } else if (argc == 21) {
-        base_path = argv[1];
-        query_path = argv[2];
-        graph_path = argv[3];
-        groundtruth_path = argv[4];
+    } else {
         Centroids_path = argv[5];
         num_of_candidates = atoi(argv[6]);
         search_width = atoi(argv[7]);
@@ -427,17 +398,13 @@ int main(int argc,char** argv){
         numFineCentroids = atoi(argv[18]);
         data_type = argv[19];
         hotspot_query_path = argv[20];
-    } else {
-        print_query_usage(argv[0]);
-        return 1;
     }
 #endif
 
+    // cout << "Load groundtruth..." << endl;
     int* groundtruth = NULL;
-    int k_of_groundtruth = 0;
-#if ANNS_ENABLE_SEARCH
+    int k_of_groundtruth;
     LoadGroundtruth(groundtruth, groundtruth_path, k_of_groundtruth);
-#endif
 
     Settings settings;
     settings.pageSize = page_size;
@@ -445,25 +412,11 @@ int main(int argc,char** argv){
     settings.numQueues = num_of_queues;
     settings.queueDepth = depth_of_queue;
     std::vector<Controller *> ctrls(settings.n_ctrls);
-    const std::string ctrl_path = anns_nvme_device_path();
-    const char *const ctrls_paths[] = {ctrl_path.c_str()};
+    const char *const ctrls_paths[] = {anns_env_or_default("ANNS_NVME_DEVICE", "/dev/libnvm0")};
     ctrls[0] = new Controller(ctrls_paths[0], settings.nvmNamespace,
                               settings.cudaDevice, settings.queueDepth,
                               settings.numQueues);
-    const DataType parsed_type = parse_type(data_type);
-    size_t point_component_size = sizeof(float);
-    switch (parsed_type) {
-        case DataType::INT8:
-            point_component_size = sizeof(int8_t);
-            break;
-        case DataType::UINT8:
-            point_component_size = sizeof(uint8_t);
-            break;
-        case DataType::FLOAT32:
-            point_component_size = sizeof(float);
-            break;
-    }
-    size_t elementSize = dim_of_points * point_component_size + degree_of_graph * sizeof(int) + sizeof(int);
+    size_t elementSize = dim_of_points * sizeof(float) + degree_of_graph * sizeof(int) + sizeof(int);
     size_t numElementsPerBlock = settings.pageSize / elementSize;
     size_t remainingSpace = settings.pageSize - numElementsPerBlock * elementSize;
     size_t data_pages = (num_of_points + numElementsPerBlock - 1) / numElementsPerBlock;
@@ -473,54 +426,42 @@ int main(int argc,char** argv){
     uint64_t pc_pages =  settings.maxPageCacheSize / settings.pageSize;
     
     printf("pageSize %d, pageNum %d, cudaDevice %d\n", settings.pageSize, pc_pages, settings.cudaDevice);
-#if USE_HOST_CACHE
     #if HOT_SPOT_OPT
     page_cache_t h_pc(settings.pageSize, pc_pages, settings.cudaDevice, ctrls[0][0], (uint64_t)16, ctrls, runtime_evict_threshold); //, data_pages
     #else
     page_cache_t h_pc(settings.pageSize, pc_pages, settings.cudaDevice, ctrls[0][0], (uint64_t)16, ctrls, runtime_evict_threshold);
     #endif
-#else
-    page_cache_t h_pc(settings.pageSize, pc_pages, settings.cudaDevice, ctrls[0][0], (uint64_t)16, ctrls);
-#endif
     page_cache_d_t *d_pc = (page_cache_d_t *)(h_pc.d_pc_ptr);
 
     int* results = NULL;
     int num_of_query;
-    switch (parsed_type) {
+    switch (parse_type(data_type)) {
         case DataType::INT8:
             ssdSearch<int8_t>(base_path, query_path, graph_path, Centroids_path, num_of_candidates, search_width, num_of_topk, num_of_points, dim_of_points, degree_of_graph, numCoarseCentroids, numFineCentroids, 
-                h_pc, d_pc, results, num_of_query, settings, pc_pages, ctrls, hotspot_query_path,
-                runtime_delta_pq, runtime_delta_exact);
+                              h_pc, d_pc, results, num_of_query, settings, pc_pages, ctrls, hotspot_query_path, runtime_delta_pq, runtime_delta_exact);
             break;
         case DataType::UINT8:
             ssdSearch<uint8_t>(base_path, query_path, graph_path, Centroids_path, num_of_candidates, search_width, num_of_topk, num_of_points, dim_of_points, degree_of_graph, numCoarseCentroids, numFineCentroids,
-                h_pc, d_pc, results, num_of_query, settings, pc_pages, ctrls, hotspot_query_path,
-                runtime_delta_pq, runtime_delta_exact);
+                                h_pc, d_pc, results, num_of_query, settings, pc_pages, ctrls, hotspot_query_path, runtime_delta_pq, runtime_delta_exact);
             break;
         case DataType::FLOAT32:
             ssdSearch<float>(base_path, query_path, graph_path, Centroids_path, num_of_candidates, search_width, num_of_topk, num_of_points, dim_of_points, degree_of_graph, numCoarseCentroids, numFineCentroids, 
-                h_pc, d_pc, results, num_of_query, settings, pc_pages, ctrls, hotspot_query_path,
-                runtime_delta_pq, runtime_delta_exact);
+                             h_pc, d_pc, results, num_of_query, settings, pc_pages, ctrls, hotspot_query_path, runtime_delta_pq, runtime_delta_exact);
             break;
     }
 	
     CUDA_SYNC_CHECK();
-#if ANNS_ENABLE_SEARCH
+#if SEARCH_HOT_SPOT
+    (void)groundtruth;
+    (void)k_of_groundtruth;
+#else
     float recall = 0;
     ComputeRecall(results, groundtruth, num_of_query, num_of_topk, k_of_groundtruth, num_of_topk, recall);
     cout << "Recall: " << recall << endl;
     CUDA_SYNC_CHECK();
-#else
-    cout << "Write-only mode complete; recall is skipped." << endl;
 #endif
 
     ctrls[0]->print_reset_stats();
-    h_pc.print_tier_access_stats();
-#if USE_HOST_CACHE
-    std::cout << "Total Pages Evicted: " << h_pc.get_total_evictions() << std::endl;
-#else
-    std::cout << "Total Pages Evicted: 0" << std::endl;
-#endif
     // delete host_cache;
 
     return 0;

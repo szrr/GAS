@@ -68,6 +68,24 @@
 #include "../../RVQ/RVQ.cuh"
 using namespace std;
 
+inline std::string anns_graph_env_string(const char* name, const std::string& fallback = "") {
+    const char* value = std::getenv(name);
+    if (value == nullptr || value[0] == '\0') {
+        return fallback;
+    }
+    return std::string(value);
+}
+
+inline std::string anns_graph_join_path(const std::string& dir, const std::string& file) {
+    if (dir.empty() || dir == ".") {
+        return file;
+    }
+    if (dir.back() == '/') {
+        return dir + file;
+    }
+    return dir + "/" + file;
+}
+
 
 
 // __global__ void read_selected_pages(array_d_t<char> *ssd_data, size_t* page_ids, size_t num_pages) {
@@ -679,10 +697,8 @@ void NSWGraphOperations::Search(array_t<char> *ssd_data, float *d_data, float *d
     cudaMemset(d_num_of_block_accesses, 0, size_t(num_of_blocks) * sizeof(int));
     int *h_num_of_block_accesses = new int[num_of_blocks];
 
-    const std::string starling_root =
-        anns_require_env("ANNS_STARLING_ROOT", "starling metadata root");
-    std::ifstream in(anns_path_join(starling_root, "starlingIndex.bin"),
-                     std::ios::binary);
+    const std::string starling_root = anns_graph_env_string("ANNS_STARLING_ROOT", ".");
+    std::ifstream in(anns_graph_join_path(starling_root, "starlingIndex.bin"), std::ios::binary);
     int *starling_index = new int[total_num_of_points];
     in.read((char*)starling_index, size_t(total_num_of_points) * sizeof(int));
     in.close();
@@ -699,9 +715,7 @@ void NSWGraphOperations::Search(array_t<char> *ssd_data, float *d_data, float *d
     // index2starling<<<10000, 32>>>(d_rvq_index->indices, d_rvq_index->sizes, d_starling_index, 1000 * 100);
     // cudaFree(d_starling_index);
 
-    std::ifstream resver_in(
-        anns_path_join(starling_root, "starlingResverIndex.bin"),
-        std::ios::binary);
+    std::ifstream resver_in(anns_graph_join_path(starling_root, "starlingResverIndex.bin"), std::ios::binary);
     int* starling_resver_index = new int[total_num_of_points];
     resver_in.read((char*)starling_resver_index, size_t(total_num_of_points) * sizeof(int));
     resver_in.close();
@@ -711,9 +725,9 @@ void NSWGraphOperations::Search(array_t<char> *ssd_data, float *d_data, float *d
 
 
     PQ* pq_index = new PQ();
-    pq_index->load_from_separate_paths(
-        anns_path_join(starling_root, "_pq_pivots.bin").c_str(),
-        anns_path_join(starling_root, "_pq_compressed.bin").c_str());
+    const std::string pq_pivots_path = anns_graph_join_path(starling_root, "_pq_pivots.bin");
+    const std::string pq_codes_path = anns_graph_join_path(starling_root, "_pq_compressed.bin");
+    pq_index->load_from_separate_paths(pq_pivots_path.c_str(), pq_codes_path.c_str());
     
     
     float *d_centroid;
@@ -757,8 +771,7 @@ void NSWGraphOperations::Search(array_t<char> *ssd_data, float *d_data, float *d
     printf("num_of_warmup_candidates = %d\n", num_of_warmup_candidates);
     int num_of_warmup_query;
     int dim_of_warmup_query;
-    std::ifstream warmup_in(anns_path_join(starling_root, "_sample_data.bin"),
-                            std::ios::binary);
+    std::ifstream warmup_in(anns_graph_env_string("ANNS_WARMUP_SAMPLE_PATH", "./warmup_sample.bin"), std::ios::binary);
     warmup_in.read((char*)&num_of_warmup_query, sizeof(int));
     warmup_in.read((char*)&dim_of_warmup_query, sizeof(int));
     num_of_warmup_query = min(150000, num_of_warmup_query);
@@ -814,10 +827,9 @@ void NSWGraphOperations::Search(array_t<char> *ssd_data, float *d_data, float *d
         return h_num_of_block_accesses[a] > h_num_of_block_accesses[b];
     });
     // 创建输出文件（文本格式）
-    const std::string block_accesses_filename =
-        anns_path_join(anns_block_access_dir(),
-                       "block_accesses_candidates" +
-                           to_string(num_of_blocks) + "_times.txt");
+    string block_accesses_filename =
+        anns_graph_join_path(anns_graph_env_string("ANNS_BLOCK_ACCESS_DIR", "."),
+                             "block_accesses_candidates" + to_string(num_of_blocks) + "_times.txt");
     ofstream block_accesses_out_file(block_accesses_filename);
     // 写入排序后数据（每行一个块）
     for (int i = 0; i < num_of_blocks; ++i) {
@@ -841,14 +853,12 @@ void NSWGraphOperations::Search(array_t<char> *ssd_data, float *d_data, float *d
     int num_of_cache_points;
     int degree_of_cache_point;
     
-    const std::string entry_graph_root = anns_env_or_default(
-        "ANNS_ENTRY_GRAPH_ROOT", anns_path_join(starling_root, "entry_graph"));
-    std::string data_path =
-        anns_path_join(entry_graph_root, "_index.data");
-    std::string graph_path =
-        anns_path_join(entry_graph_root, "_index");
-    std::string tags_path =
-        anns_path_join(entry_graph_root, "_index.tags");
+    //sift1B
+    const std::string entry_graph_root =
+        anns_graph_env_string("ANNS_ENTRY_GRAPH_ROOT", anns_graph_env_string("ANNS_STARLING_ROOT", ".") + "/entry_graph");
+    std::string data_path = anns_graph_join_path(entry_graph_root, "_index.data");
+    std::string graph_path = anns_graph_join_path(entry_graph_root, "_index");
+    std::string tags_path = anns_graph_join_path(entry_graph_root, "_index.tags");
     
     load_vamana_graph(data_path, graph_path, tags_path, h_cache_data, h_cache_graph, h_cache_tags, num_of_cache_points, degree_of_cache_point);
     int cache_offset_shift = ceil(log(degree_of_cache_point) / log(2));

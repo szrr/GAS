@@ -1,0 +1,13 @@
+{
+  "overall_total_time_with_idle_ms": 1396.87,
+  "overall_total_qps_with_idle": 71588.0,
+  "overall_total_recall": 0.711332,
+  "total_actual_page_reads": 0.0,
+  "total_ssd_reads_misses": 1094632.0,
+  "total_host_cache_hits": 599106.0,
+  "total_tier_page_reads": 1693738.0,
+  "total_search_time_ms": 1112.127,
+  "overall_avg_batch_qps": 79728.0,
+  "overall_search_only_qps": 89917.78816627958,
+  "overall_bandwidth_gib_s": 5.809676158644792
+}

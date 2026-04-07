@@ -5,7 +5,7 @@ __global__
 void SubGraphMergence(KernelPair<float, int>* d_main_graph, KernelPair<float, int>* d_sub_graph, int num_of_main_graph_points, int num_of_sub_graph_points, int total_num_of_points, int first_id_of_main_graph,
                                             int first_id_of_sub_graph, float* d_main_data, float* d_sub_data, Edge* edge_list, int batch_id, int num_of_points_one_batch, int num_of_elements_array, 
                                             int num_of_visited_points_one_batch, int num_of_candidates, int num_of_initial_neighbors, int offset_shift){
-	#define DIM 100
+	#define DIM 128
     int t_id = threadIdx.x;
     int b_id = blockIdx.x;
     int size_of_warp = 32;

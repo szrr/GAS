@@ -360,7 +360,7 @@ def cmd_plot_ablation(args):
 
     colors = {
         "NO_FILTER": "#4E79A7",
-        "RATIO_0.3": "#F28E2B",
+        "RATIO": "#F28E2B",
         "PREIO": "#E15759",
     }
     fig, ax = plt.subplots(figsize=(8, 6))

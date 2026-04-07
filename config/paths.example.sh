@@ -3,7 +3,7 @@
 # Copy this file to config/paths.sh and edit the values for your machine.
 
 export ANNS_NVME_DEVICE="/dev/libnvm0"
-export ANNS_BUILD_JOBS="16"
+export ANNS_BUILD_JOBS="4"
 
 # Runtime scratch/output directories.
 export ANNS_OUTPUT_DIR="/path/to/gas_outputs"
