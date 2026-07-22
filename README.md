@@ -1,5 +1,27 @@
 # GAS Open-Source Artifact
 
+## Artifact Metadata
+
+- Paper: GAS: Scaling GPU-based ANN Search to Billion-Scale through
+  Algorithm-Storage Co-Design
+- Venue: CODES 2026
+- Badge requested: Available
+- Development repository: https://github.com/szrr/GAS
+- Accepted paper: `GAS_Codes2026_Accepted.pdf`
+- License: Apache-2.0 for GAS original code; third-party components retain
+  their own licenses, including `GMT/LICENSE`.
+
+## Artifact Scope
+
+This repository provides the GAS source code, build and run scripts,
+configuration templates, documentation, accepted paper, and reference smoke-test
+outputs. Full execution requires specialized GPU-NVMe hardware and
+system-level configuration described in `REQUIREMENTS.md`.
+
+The final artifact submission should refer to a fixed GitHub Release and its
+corresponding archival record after this repository is finalized. This README
+does not list a release archive identifier before that final release exists.
+
 This repository contains the `query` runtime used in our GAS experiments. The
 same codebase supports:
 
@@ -105,6 +127,12 @@ We assume the user already has:
 - the prepared `100K` hotspot query set
 - the prepared `300K` hotspot-shift query set
 
+Large public datasets, externally built 1B-scale indexes, RVQ models, and
+prepared hotspot workloads are not redistributed in this source repository.
+Users should provide these files locally and configure their paths in
+`config/paths.sh`. See `REQUIREMENTS.md` for the consolidated environment and
+input-data requirements.
+
 For the 1B-scale disk index itself, this repository does **not** rebuild it.
 Use Starling externally and report the parameters. For the SIFT1B experiments in
 this repository, the index was built with:
@@ -203,7 +231,8 @@ For minimal SIFT1B reproduction, fill at least:
 - `ANNS_SIFT1B_HOTSPOT_SHIFT_QUERY_PATH`
 - `ANNS_SIFT1B_HOTSPOT_SHIFT_GT_PATH`
 
-`config/paths.sh` is local-only and ignored by `.gitignore`.
+`config/paths.sh` is intended to be local-only machine configuration. Use
+`config/paths.example.sh` as the portable template for new environments.
 
 ## 5. Build
 
@@ -406,5 +435,5 @@ Verified results:
   - verified that the workload was correctly recognized as `300000` queries
   - verified that the first hotspot phase warmed up normally and the second
     phase triggered the expected phase-change / idle-eviction behavior
-  - this smoke run was intentionally stopped before full completion. 
+  - this smoke run was intentionally stopped before full completion.
   - partial result: `results/repro_sift1b_hotspot_shift_smoke_direct/search.log`

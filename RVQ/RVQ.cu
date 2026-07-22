@@ -753,7 +753,9 @@ void RVQ::build(float* d_buildVectorData, num_t num, idx_t base_id) {
 
 template <typename T>
 void RVQ::search(T* d_query, int numQueries, int* d_enter_cluster, int* rvqSize) {
+#ifndef ANNS_RVQ_DISABLE_SEARCH_LOG
     std::cout << "Searching with " << numQueries << " queries." << std::endl;
+#endif
     constexpr int WARP_SIZE = 32;
     constexpr int NumWarpQ = 32;
     constexpr int NumThreadQ = 1;
@@ -767,7 +769,9 @@ template void RVQ::search<uint8_t>(uint8_t* d_query, int numQueries, int* d_ente
 template void RVQ::search<int8_t>(int8_t* d_query, int numQueries, int* d_enter_cluster, int* rvqSize);
 // 查询搜索
 void RVQ::search(float* d_query, int numQueries, int* d_enter_cluster, int* rvqSize) {
+#ifndef ANNS_RVQ_DISABLE_SEARCH_LOG
     std::cout << "Searching with " << numQueries << " queries." << std::endl;
+#endif
     constexpr int WARP_SIZE = 32;
     constexpr int NumWarpQ = 32;
     constexpr int NumThreadQ = 1;
